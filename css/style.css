@@ -1,0 +1,771 @@
+/* ============ POORI WEBSITE KA THEME - SIRF YAHAN SE BADLO ============ */
+:root{
+  --primary: #0A4D8C;      /* Main Dark Blue - Navbar, Button, Heading */
+  --secondary: #00B4D8;    /* Light Blue - Hover, Small Text */
+  --light-bg: #E8F4FF;    /* Halka Blue Background */
+  --white: #ffffff;
+  --black: #1a1a1a;
+  --grey: #6c757d;
+  --card-radius: 15px;
+  --main-font: 'Segoe UI', Arial, sans-serif;
+  --logo-size: 55px;      /* Navbar Logo ki size - Yahan se badlo */
+  --footer-logo-size: 70px; /* Footer Logo ki size */
+}
+
+*{
+  font-family: var(--main-font);
+}
+body{
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ============ NAVBAR ============ */
+.main-navbar{
+  background: var(--white) !important;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  padding: 8px 0;
+}
+/* LOGO ICON - Navbar wala */
+.logo-brand{
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.logo-img{
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 50%;
+}
+.nav-list .nav-link{
+  color: var(--black) !important;
+  font-weight: 600;
+  margin: 0 5px;
+}
+.nav-list .nav-link:hover, .nav-list .nav-link.active{
+  color: var(--primary) !important;
+}
+.book-btn{
+  background: var(--primary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 8px 20px !important;
+  font-weight: 600;
+}
+
+/* ============ HERO + VIDEO ============ */
+.hero-section{
+  position: relative;
+  height: 85vh;
+  min-height: 500px;
+  overflow: hidden;
+  color: var(--white);
+}
+.hero-video{
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.hero-overlay{
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(10, 77, 140, 0.65);
+  z-index: 2;
+}
+.hero-content{
+  position: relative;
+  z-index: 3;
+}
+.hero-small-text{
+  letter-spacing: 3px;
+  color: var(--secondary);
+  font-weight: 700;
+}
+.hero-title{
+  font-size: 55px;
+  font-weight: 800;
+}
+.hero-title span{ color: var(--secondary); }
+.hero-info{
+  max-width: 600px;
+  margin: 15px auto 25px;
+  font-size: 18px;
+}
+.hero-btn1{
+  background: var(--secondary) !important;
+  border: none !important;
+  padding: 12px 30px !important;
+  border-radius: 30px;
+  font-weight: 700;
+}
+.hero-btn2{
+  padding: 12px 30px !important;
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+/* ============ 6 CARDS ============ */
+.quick-section{
+  background: var(--light-bg);
+}
+.quick-heading h2{
+  color: var(--primary);
+  font-weight: 800;
+}
+.quick-card{
+  display: block;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--card-radius);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.quick-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.card-overlay{
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1));
+}
+.card-text{
+  position: absolute;
+  bottom: 20px; left: 20px;
+  color: var(--white);
+  z-index: 2;
+}
+.card-text h3{ font-weight: 800; margin: 0; }
+.card-text p{ margin: 0; opacity: 0.9; }
+
+/* ============ FOOTER ============ */
+
+.main-footer{
+  background: var(--primary);
+  color: var(--white);
+}
+.footer-logo-img{
+  width: var(--footer-logo-size);
+  height: var(--footer-logo-size);
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  background: var(--white);
+  padding: 2px;
+}
+.main-footer a{
+  color: #d6eaff;
+  text-decoration: none;
+}
+.main-footer a:hover{ color: var(--secondary); }
+.footer-links ul{ list-style: none; padding: 0; }
+.footer-links li{ margin-bottom: 8px; }
+
+/* Mobile pe Hero chhota ho jaye */
+@media (max-width: 768px){
+  .hero-title{ font-size: 36px; }
+  .hero-section{ height: 70vh; }
+  .logo-img{ width: 45px; height: 45px; }
+}
+
+/* ============ SERVICES PAGE CSS - Yahan se shuru ============ */
+
+/* Page Hero - Har inner page me same use hoga */
+.page-hero{
+  position: relative;
+  height: 40vh;
+  min-height: 280px;
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+}
+.services-hero{
+  background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200');
+}
+.page-hero-overlay{
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(10, 77, 140, 0.75);
+}
+.page-hero-content{
+  position: relative;
+  z-index: 2;
+}
+.page-hero-title{
+  font-size: 48px;
+  font-weight: 800;
+}
+.page-hero-info{
+  max-width: 550px;
+  margin: 10px auto;
+  font-size: 17px;
+}
+.page-hero-breadcrumb a{
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Services Grid */
+.services-section{
+  background: var(--light-bg);
+}
+.services-heading h2{
+  color: var(--primary);
+  font-weight: 800;
+}
+.service-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.service-img{
+  height: 200px;
+  object-fit: cover;
+}
+.service-title{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 22px;
+}
+.service-text{
+  color: var(--grey);
+  font-size: 15px;
+}
+.service-price{
+  font-weight: 600;
+}
+.service-price span{
+  color: var(--secondary);
+  font-size: 20px;
+  font-weight: 800;
+}
+.service-btn{
+  background: var(--primary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 8px 25px !important;
+  font-weight: 600;
+}
+
+/* Why Choose Us */
+.why-section{
+  background: var(--white);
+}
+.why-img{
+  border-radius: var(--card-radius);
+}
+.why-title{
+  color: var(--primary);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+.why-list{
+  list-style: none;
+  padding: 0;
+}
+.why-list li{
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.why-btn{
+  background: var(--secondary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 10px 30px !important;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px){
+  .page-hero-title{ font-size: 34px; }
+}
+
+/* ============ APPOINTMENT PAGE CSS - Yahan se shuru ============ */
+
+.appointment-hero{
+  background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200');
+}
+.appointment-section{
+  background: var(--light-bg);
+}
+.appointment-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.appointment-body{
+  padding: 30px !important;
+}
+.appointment-title{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 28px;
+}
+.appointment-subtitle{
+  color: var(--grey);
+  margin-bottom: 25px;
+}
+.appointment-form .form-label{
+  font-weight: 600;
+  font-size: 14px;
+}
+.appointment-input{
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  border: 1px solid #ddd !important;
+}
+.appointment-input:focus{
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(10,77,140,0.12) !important;
+}
+.appointment-btn{
+  background: var(--primary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 13px !important;
+  font-size: 17px;
+  font-weight: 700;
+}
+.appointment-note{
+  text-align: center;
+  font-size: 13px;
+  color: var(--grey);
+  margin-top: 12px;
+}
+
+/* Right Side Info Box */
+.appointment-info-card{
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--card-radius);
+  padding: 30px;
+  height: 100%;
+}
+.info-title{
+  font-weight: 800;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+.info-list{
+  list-style: none;
+  padding: 0;
+}
+.info-list li{
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.info-text{
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.whatsapp-btn{
+  background: #25D366 !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 12px !important;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* ============ CONTACT PAGE CSS - Yahan se shuru ============ */
+
+.contact-hero{
+  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200');
+}
+.contact-info-section{
+  background: var(--light-bg);
+}
+.contact-info-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+.contact-info-card:hover{
+  transform: translateY(-5px);
+}
+.contact-icon{
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+.contact-info-title{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 20px;
+}
+.contact-info-text{
+  color: var(--grey);
+  font-size: 15px;
+}
+
+/* Contact Form */
+.contact-form-section{
+  background: var(--light-bg);
+}
+.contact-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.contact-body{
+  padding: 30px !important;
+}
+.contact-title{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 26px;
+}
+.contact-subtitle{
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+.contact-form .form-label{
+  font-weight: 600;
+  font-size: 14px;
+}
+.contact-input{
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  border: 1px solid #ddd !important;
+}
+.contact-input:focus{
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(10,77,140,0.12) !important;
+}
+.contact-btn{
+  background: var(--primary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 13px !important;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Right Side - Map + Box */
+.contact-map-box{
+  margin-bottom: 20px;
+}
+.contact-side-box{
+  background: var(--white);
+  border-radius: var(--card-radius);
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.side-title{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 20px;
+}
+.side-text{
+  color: var(--grey);
+  font-size: 15px;
+}
+.side-call-btn{
+  background: var(--primary) !important;
+  border: none !important;
+  border-radius: 30px;
+  padding: 11px !important;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.side-appoint-btn{
+  border-radius: 30px;
+  padding: 11px !important;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* ============ ABOUT PAGE CSS - Yahan se shuru ============ */
+.about-hero{
+  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200');
+}
+.about-img{
+  border-radius: var(--card-radius);
+}
+.about-title{
+  color: var(--primary);
+  font-weight: 800;
+}
+.about-text{
+  color: var(--grey);
+}
+.about-list{
+  list-style: none;
+  padding: 0;
+}
+.about-list li{
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.about-list li i{
+  color: var(--primary);
+  margin-right: 8px;
+}
+.about-btn{
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  font-weight: 600;
+  margin-right: 8px;
+  margin-top: 10px;
+}
+.about-why-section{
+  background: var(--light-bg);
+}
+.about-why-title{
+  color: var(--primary);
+  font-weight: 800;
+}
+.about-why-subtitle{
+  color: var(--grey);
+}
+.about-why-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.about-why-icon{
+  width: 60px;
+  height: 60px;
+  background: var(--light-bg);
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 12px;
+}
+.about-why-card-title{
+  color: var(--primary);
+  font-weight: 800;
+}
+.about-why-card-text{
+  color: var(--grey);
+  font-size: 15px;
+}
+.about-mission-section{
+  background: var(--light-bg);
+}
+.about-mission-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 5px solid var(--primary) !important;
+}
+.about-mission-title{
+  color: var(--primary);
+  font-weight: 800;
+}
+.about-mission-text{
+  color: var(--grey);
+}
+.about-cta-section{
+  background: var(--light-bg);
+}
+.about-cta-box{
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--card-radius);
+  padding: 40px 20px;
+}
+.about-cta-title{
+  font-weight: 800;
+}
+.about-cta-btn{
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  font-weight: 700;
+  margin: 5px;
+}
+@media (max-width: 768px){
+  .about-btn{
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* ============ DOCTORS PAGE CSS - Yahan se shuru ============ */
+.doctors-hero{
+  background-image: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=1200');
+}
+.doctors-section{
+  background: var(--light-bg);
+}
+.doctors-heading{
+  color: var(--primary);
+  font-weight: 800;
+}
+.doctors-subtitle{
+  color: var(--grey);
+}
+.doctors-card{
+  border: none !important;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+.doctors-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.doctors-img{
+  height: 280px;
+  object-fit: cover;
+}
+.doctors-name{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 22px;
+}
+.doctors-special{
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 14px;
+}
+.doctors-exp, .doctors-time{
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.doctors-exp i, .doctors-time i{
+  color: var(--primary);
+  margin-right: 5px;
+}
+.doctors-tags{
+  margin: 12px 0;
+}
+.doctors-tags span{
+  background: var(--light-bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  display: inline-block;
+  margin: 2px;
+}
+.doctors-btn{
+  border-radius: 30px !important;
+  padding: 9px 18px !important;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 3px;
+}
+.doctors-cta-section{
+  background: var(--light-bg);
+}
+.doctors-cta-box{
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--card-radius);
+  padding: 40px 20px;
+}
+.doctors-cta-title{
+  font-weight: 800;
+}
+.doctors-cta-btn{
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  font-weight: 700;
+  margin: 5px;
+}
+
+/* ============ GALLERY PAGE CSS - Yahan se shuru ============ */
+.gallery-hero{
+  background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200');
+}
+.gallery-section{
+  background: var(--light-bg);
+}
+.gallery-heading{
+  color: var(--primary);
+  font-weight: 800;
+}
+.gallery-subtitle{
+  color: var(--grey);
+}
+.gallery-filter-btn{
+  background: var(--white) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+  border-radius: 30px !important;
+  padding: 8px 22px !important;
+  font-weight: 600;
+  margin: 4px;
+}
+.gallery-filter-btn.active{
+  background: var(--primary) !important;
+  color: var(--white) !important;
+}
+.gallery-card{
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  height: 280px;
+}
+.gallery-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.gallery-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-text{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+}
+.gallery-text h5{
+  font-weight: 800;
+  margin: 0;
+}
+.gallery-text p{
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+.gallery-cta-section{
+  background: var(--light-bg);
+}
+.gallery-cta-box{
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--card-radius);
+  padding: 40px 20px;
+}
+.gallery-cta-title{
+  font-weight: 800;
+}
+.gallery-cta-btn{
+  border-radius: 30px !important;
+  padding: 10px 25px !important;
+  font-weight: 700;
+  margin: 5px;
+}
