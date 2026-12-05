@@ -1,771 +1,357 @@
-/* ============ POORI WEBSITE KA THEME - SIRF YAHAN SE BADLO ============ */
+/* ============ POORI WEBSITE KA THEME ============ */
 :root{
-  --primary: #0A4D8C;      /* Main Dark Blue - Navbar, Button, Heading */
-  --secondary: #00B4D8;    /* Light Blue - Hover, Small Text */
-  --light-bg: #E8F4FF;    /* Halka Blue Background */
+  --primary: #0A4D8C;
+  --secondary: #00B4D8;
+  --light-bg: #E8F4FF;
   --white: #ffffff;
   --black: #1a1a1a;
   --grey: #6c757d;
   --card-radius: 15px;
   --main-font: 'Segoe UI', Arial, sans-serif;
-  --logo-size: 55px;      /* Navbar Logo ki size - Yahan se badlo */
-  --footer-logo-size: 70px; /* Footer Logo ki size */
+  --logo-size: 55px;
+  --footer-logo-size: 70px;
 }
+*{ font-family: var(--main-font); }
+body{ background: var(--white); color: var(--black); overflow-x: hidden; }
 
-*{
-  font-family: var(--main-font);
-}
-body{
-  background: var(--white);
-  color: var(--black);
-}
+/* ============ TOP BAR - Visitor Count ============ */
+.top-bar{ background: var(--primary); color: var(--white); font-size: 13px; padding: 6px 0; }
+.top-bar b{ color: #ffe600; }
 
 /* ============ NAVBAR ============ */
-.main-navbar{
-  background: var(--white) !important;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-  padding: 8px 0;
-}
-/* LOGO ICON - Navbar wala */
-.logo-brand{
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
-.logo-img{
-  width: var(--logo-size);
-  height: var(--logo-size);
-  object-fit: cover;
-  border-radius: 50%;
-}
-.nav-list .nav-link{
-  color: var(--black) !important;
-  font-weight: 600;
-  margin: 0 5px;
-}
-.nav-list .nav-link:hover, .nav-list .nav-link.active{
-  color: var(--primary) !important;
-}
-.book-btn{
-  background: var(--primary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 8px 20px !important;
-  font-weight: 600;
-}
+.main-navbar{ background: var(--white) !important; box-shadow: 0 2px 15px rgba(0,0,0,0.1); padding: 8px 0; }
+.logo-brand{ padding: 0; display: flex; align-items: center; }
+.logo-img{ width: var(--logo-size); height: var(--logo-size); object-fit: cover; border-radius: 50%; }
+.nav-list .nav-link{ color: var(--black) !important; font-weight: 600; margin: 0 4px; position: relative; transition: 0.3s; }
+.nav-list .nav-link::after{ content:''; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--secondary); transition: 0.3s; border-radius: 5px; }
+.nav-list .nav-link:hover, .nav-list .nav-link.active{ color: var(--primary) !important; }
+.nav-list .nav-link:hover::after, .nav-list .nav-link.active::after{ width: 100%; }
+.book-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 20px !important; font-weight: 600; }
 
-/* ============ HERO + VIDEO ============ */
-.hero-section{
-  position: relative;
-  height: 85vh;
-  min-height: 500px;
-  overflow: hidden;
-  color: var(--white);
-}
-.hero-video{
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
-.hero-overlay{
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(10, 77, 140, 0.65);
-  z-index: 2;
-}
-.hero-content{
-  position: relative;
-  z-index: 3;
-}
-.hero-small-text{
-  letter-spacing: 3px;
-  color: var(--secondary);
-  font-weight: 700;
-}
-.hero-title{
-  font-size: 55px;
-  font-weight: 800;
-}
+/* ============ LINE BY LINE ANIMATION ============ */
+.line{ display: block; overflow: hidden; padding-bottom: 6px; }
+.line-inner{ display: block; transform: translateY(110%); opacity: 0; animation: lineUp 0.9s ease forwards; }
+.line:nth-child(1) .line-inner{ animation-delay: 0.1s; }
+.line:nth-child(2) .line-inner{ animation-delay: 0.5s; }
+@keyframes lineUp{ to{ transform: translateY(0); opacity: 1; } }
+
+/* ============ HERO ============ */
+.hero-section{ position: relative; width: 100%; height: 100vh; min-height: 620px; max-height: 820px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+.hero-video{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 1; }
+.hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(3,31,61,0.82), rgba(3,31,61,0.55)); z-index: 2; }
+.hero-content{ position: relative; z-index: 3; padding: 0 20px; max-width: 800px; margin: 0 auto; }
+.hero-small-text{ letter-spacing: 3px; color: var(--secondary); font-weight: 700; }
+.hero-title{ font-size: 55px; font-weight: 800; }
 .hero-title span{ color: var(--secondary); }
-.hero-info{
-  max-width: 600px;
-  margin: 15px auto 25px;
-  font-size: 18px;
-}
-.hero-btn1{
-  background: var(--secondary) !important;
-  border: none !important;
-  padding: 12px 30px !important;
-  border-radius: 30px;
-  font-weight: 700;
-}
-.hero-btn2{
-  padding: 12px 30px !important;
-  border-radius: 30px;
-  font-weight: 700;
-}
+.hero-info{ max-width: 600px; margin: 15px auto 25px; font-size: 18px; }
+.hero-btn1{ background: var(--secondary) !important; border: none !important; padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+.hero-btn2{ padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+
+/* ============ COUNTER ============ */
+.counter-section{ background: var(--white); }
+.counter-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px 10px; }
+.counter-box h2{ color: var(--primary); font-weight: 800; font-size: 36px; margin: 0; }
+.counter-box p{ color: var(--grey); font-weight: 600; margin: 5px 0 0; }
 
 /* ============ 6 CARDS ============ */
-.quick-section{
-  background: var(--light-bg);
-}
-.quick-heading h2{
-  color: var(--primary);
-  font-weight: 800;
-}
-.quick-card{
-  display: block;
-  height: 220px;
-  background-size: cover;
-  background-position: center;
-  border-radius: var(--card-radius);
-  position: relative;
-  overflow: hidden;
-  text-decoration: none;
-  transition: 0.3s;
-}
-.quick-card:hover{
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-}
-.card-overlay{
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1));
-}
-.card-text{
-  position: absolute;
-  bottom: 20px; left: 20px;
-  color: var(--white);
-  z-index: 2;
-}
+.quick-section{ background: var(--light-bg); }
+.quick-heading h2{ color: var(--primary); font-weight: 800; }
+.quick-card{ display: block; height: 220px; background-size: cover; background-position: center; border-radius: var(--card-radius); position: relative; overflow: hidden; text-decoration: none; transition: 0.3s; }
+.quick-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+.card-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)); }
+.card-text{ position: absolute; bottom: 20px; left: 20px; color: var(--white); z-index: 2; }
 .card-text h3{ font-weight: 800; margin: 0; }
 .card-text p{ margin: 0; opacity: 0.9; }
 
 /* ============ FOOTER ============ */
-
-.main-footer{
-  background: var(--primary);
-  color: var(--white);
-}
-.footer-logo-img{
-  width: var(--footer-logo-size);
-  height: var(--footer-logo-size);
-  object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: 10px;
-  background: var(--white);
-  padding: 2px;
-}
-.main-footer a{
-  color: #d6eaff;
-  text-decoration: none;
-}
+.main-footer{ background: var(--primary); color: var(--white); }
+.footer-logo-img{ width: var(--footer-logo-size); height: var(--footer-logo-size); object-fit: cover; border-radius: 50%; margin-bottom: 10px; background: var(--white); padding: 2px; }
+.main-footer a{ color: #d6eaff; text-decoration: none; }
 .main-footer a:hover{ color: var(--secondary); }
 .footer-links ul{ list-style: none; padding: 0; }
 .footer-links li{ margin-bottom: 8px; }
 
-/* Mobile pe Hero chhota ho jaye */
+/* ============ TICKER - Bottom Scrolling ============ */
+.ticker-bar{ background: #031f3d; color: #fff; overflow: hidden; padding: 8px 0; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 999; font-size: 14px; font-weight: 600; }
+.ticker-text{ display: inline-block; white-space: nowrap; animation: tickerMove 25s linear infinite; padding-left: 100%; }
+@keyframes tickerMove{ from{ transform: translateX(0); } to{ transform: translateX(-100%); } }
+body{ padding-bottom: 38px; }
+
 @media (max-width: 768px){
   .hero-title{ font-size: 36px; }
   .hero-section{ height: 70vh; }
   .logo-img{ width: 45px; height: 45px; }
+  .top-bar{ font-size: 11px; }
 }
 
-/* ============ SERVICES PAGE CSS - Yahan se shuru ============ */
+/* ============ ABOUT PAGE CSS - Naya ============ */
+.page-hero{ position: relative; height: 40vh; min-height: 280px; background-size: cover; background-position: center; color: var(--white); }
+.about-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
+.page-hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,77,140,0.75); }
+.page-hero-content{ position: relative; z-index: 2; }
+.page-hero-title{ font-size: 48px; font-weight: 800; }
+.page-hero-info{ max-width: 550px; margin: 10px auto; font-size: 17px; }
+.page-hero-breadcrumb a{ color: var(--secondary); text-decoration: none; font-weight: 600; }
 
-/* Page Hero - Har inner page me same use hoga */
-.page-hero{
-  position: relative;
-  height: 40vh;
-  min-height: 280px;
-  background-size: cover;
-  background-position: center;
-  color: var(--white);
-}
-.services-hero{
-  background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200');
-}
-.page-hero-overlay{
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(10, 77, 140, 0.75);
-}
-.page-hero-content{
-  position: relative;
-  z-index: 2;
-}
-.page-hero-title{
-  font-size: 48px;
-  font-weight: 800;
-}
-.page-hero-info{
-  max-width: 550px;
-  margin: 10px auto;
-  font-size: 17px;
-}
-.page-hero-breadcrumb a{
-  color: var(--secondary);
-  text-decoration: none;
-  font-weight: 600;
-}
+.about-img{ border-radius: var(--card-radius); }
+.about-title{ color: var(--primary); font-weight: 800; }
+.about-text{ color: var(--grey); }
+.about-list{ list-style: none; padding: 0; }
+.about-list li{ font-weight: 600; margin-bottom: 10px; }
+.about-list li i{ color: var(--primary); margin-right: 8px; }
+.about-btn{ border-radius: 30px !important; padding: 10px 25px !important; font-weight: 600; margin-right: 8px; margin-top: 10px; }
 
-/* Services Grid */
-.services-section{
-  background: var(--light-bg);
-}
-.services-heading h2{
-  color: var(--primary);
-  font-weight: 800;
-}
-.service-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: 0.3s;
-}
-.service-card:hover{
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-}
-.service-img{
-  height: 200px;
-  object-fit: cover;
-}
-.service-title{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 22px;
-}
-.service-text{
-  color: var(--grey);
-  font-size: 15px;
-}
-.service-price{
-  font-weight: 600;
-}
-.service-price span{
-  color: var(--secondary);
-  font-size: 20px;
-  font-weight: 800;
-}
-.service-btn{
-  background: var(--primary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 8px 25px !important;
-  font-weight: 600;
-}
+.about-why-section{ background: var(--light-bg); }
+.about-why-title{ color: var(--primary); font-weight: 800; }
+.about-why-subtitle{ color: var(--grey); }
+.about-why-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.about-why-card:hover{ transform: translateY(-5px); }
+.about-why-icon{ width: 60px; height: 60px; background: var(--light-bg); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
+.about-why-card-title{ color: var(--primary); font-weight: 800; }
+.about-why-card-text{ color: var(--grey); font-size: 15px; }
 
-/* Why Choose Us */
-.why-section{
-  background: var(--white);
-}
-.why-img{
-  border-radius: var(--card-radius);
-}
-.why-title{
-  color: var(--primary);
-  font-weight: 800;
-  margin-bottom: 20px;
-}
-.why-list{
-  list-style: none;
-  padding: 0;
-}
-.why-list li{
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-.why-btn{
-  background: var(--secondary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 10px 30px !important;
-  font-weight: 700;
-  margin-top: 10px;
-}
+/* Doctors - Pehle doctors.html tha */
+.doctors-section{ background: var(--white); }
+.doctors-heading{ color: var(--primary); font-weight: 800; }
+.doctors-subtitle{ color: var(--grey); }
+.doctors-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.doctors-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.doctors-img{ height: 280px; object-fit: cover; width: 100%; }
+.doctors-name{ color: var(--primary); font-weight: 800; font-size: 22px; }
+.doctors-special{ color: var(--secondary); font-weight: 700; font-size: 14px; }
+.doctors-exp{ color: var(--grey); font-size: 14px; }
+.doctors-tags span{ background: var(--light-bg); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 30px; display: inline-block; margin: 2px; }
+.doctors-btn{ border-radius: 30px !important; padding: 9px 18px !important; font-weight: 600; font-size: 14px; }
 
+/* Gallery - Pehle gallery.html tha */
+.gallery-section{ background: var(--light-bg); }
+.gallery-heading{ color: var(--primary); font-weight: 800; }
+.gallery-subtitle{ color: var(--grey); }
+.gallery-filter-btn{ background: var(--white) !important; color: var(--primary) !important; border: 1px solid var(--primary) !important; border-radius: 30px !important; padding: 8px 22px !important; font-weight: 600; margin: 4px; }
+.gallery-filter-btn.active{ background: var(--primary) !important; color: var(--white) !important; }
+.gallery-card{ position: relative; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; height: 280px; }
+.gallery-card:hover{ transform: translateY(-5px); }
+.gallery-img{ width: 100%; height: 100%; object-fit: cover; }
+.gallery-text{ position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px; color: var(--white); background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); }
+.gallery-text h5{ font-weight: 800; margin: 0; }
+.gallery-text p{ margin: 0; font-size: 14px; opacity: 0.9; }
+
+.about-mission-section{ background: var(--white); }
+.about-mission-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid var(--primary) !important; }
+.about-mission-title{ color: var(--primary); font-weight: 800; }
+.about-mission-text{ color: var(--grey); }
+.about-cta-section{ background: var(--white); }
+.about-cta-box{ background: var(--primary); color: var(--white); border-radius: var(--card-radius); padding: 40px 20px; }
+.about-cta-title{ font-weight: 800; }
+.about-cta-btn{ border-radius: 30px !important; padding: 10px 25px !important; font-weight: 700; margin: 5px; }
+@media (max-width: 768px){ .page-hero-title{ font-size: 34px; } .about-btn{ width: 100%; margin-right: 0; } }
+
+/* ============ PROFESSIONAL PAGE CSS ============ */
+.professional-hero{ background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200'); }
+.services-section{ background: var(--light-bg); }
+.services-heading h2{ color: var(--primary); font-weight: 800; }
+.service-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.service-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.service-img{ height: 200px; object-fit: cover; }
+.service-title{ color: var(--primary); font-weight: 800; font-size: 22px; }
+.service-text{ color: var(--grey); font-size: 15px; }
+.service-price{ font-weight: 600; }
+.service-price span{ color: var(--secondary); font-size: 20px; font-weight: 800; }
+.service-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 25px !important; font-weight: 600; }
+.why-section{ background: var(--white); }
+.why-img{ border-radius: var(--card-radius); }
+.why-title{ color: var(--primary); font-weight: 800; margin-bottom: 20px; }
+.why-list{ list-style: none; padding: 0; }
+.why-list li{ font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.why-btn{ background: var(--secondary) !important; border: none !important; border-radius: 30px; padding: 10px 30px !important; font-weight: 700; margin-top: 10px; }
+
+/* Tabs - Professional */
+.prof-tabs-section{ background: var(--white); }
+.prof-tabs{ border-bottom: none !important; gap: 8px; }
+.prof-tab-btn{ background: var(--light-bg) !important; color: var(--primary) !important; border-radius: 30px !important; border: 1px solid var(--primary) !important; font-weight: 700; padding: 10px 22px !important; }
+.prof-tab-btn.active{ background: var(--primary) !important; color: var(--white) !important; }
+.help-section{ background: var(--light-bg); }
+.help-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.help-card:hover{ transform: translateY(-5px); }
+.help-icon{ font-size: 40px; color: var(--primary); margin-bottom: 12px; }
+
+/* ============ PATIENT PAGE CSS ============ */
+.patient-hero{ background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200'); }
+.patient-filter-section{ background: var(--white); }
+.faq-section{ background: var(--white); }
+.faq-section .accordion-button{ font-weight: 700; color: var(--primary); }
+.faq-section .accordion-button:not(.collapsed){ background: var(--light-bg); color: var(--primary); }
+
+/* ============ CONTACT PAGE CSS - Merged Appointment + Contact ============ */
+.contact-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
+.contact-info-section{ background: var(--white); }
+.contact-info-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.contact-info-card:hover{ transform: translateY(-5px); }
+.contact-icon{ width: 60px; height: 60px; background: var(--light-bg); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
+.contact-info-title{ color: var(--primary); font-weight: 800; }
+.contact-info-text{ color: var(--grey); }
+
+.appointment-section{ background: var(--light-bg); }
+.appointment-card, .contact-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+.appointment-title, .contact-title{ color: var(--primary); font-weight: 800; }
+.appointment-subtitle, .contact-subtitle{ color: var(--grey); }
+.appointment-input, .contact-input{ border-radius: 10px !important; padding: 10px 14px !important; }
+.appointment-btn, .contact-btn{ border-radius: 30px !important; padding: 12px !important; font-weight: 700; }
+.appointment-note{ font-size: 13px; color: var(--grey); text-align: center; margin-top: 10px; }
+.appointment-info-card{ background: var(--primary); color: var(--white); border-radius: var(--card-radius); padding: 25px; height: 100%; }
+.info-title{ font-weight: 800; }
+.info-list{ list-style: none; padding: 0; }
+.info-list li{ margin-bottom: 10px; font-weight: 600; }
+.info-text{ margin-bottom: 8px; }
+.info-text a{ color: var(--white); text-decoration: none; }
+.whatsapp-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
+
+.contact-form-section{ background: var(--white); }
+.contact-map-box{ margin-bottom: 20px; }
+.contact-side-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px; }
+.side-title{ color: var(--primary); font-weight: 800; }
+.side-text{ color: var(--grey); }
+.side-call-btn, .side-appoint-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
+
+/* ============ RESEARCH PAGE CSS ============ */
+.research-hero{ background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200'); }
+.research-featured-img{ border-radius: var(--card-radius); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.research-badge{ font-size: 12px; padding: 8px 12px; border-radius: 20px; }
+.research-featured-title{ color: var(--primary); font-weight: 800; margin: 15px 0; }
+.research-featured-text{ color: var(--grey); }
+.research-featured-list{ list-style: none; padding: 0; }
+.research-featured-list li{ margin-bottom: 8px; font-weight: 600; }
+.research-btn{ border-radius: 30px !important; padding: 10px 20px !important; font-weight: 700; margin-right: 10px; }
+.research-filter-section{ background: var(--light-bg); }
+.research-filter-btn{ border-radius: 30px !important; padding: 8px 18px !important; margin: 5px; font-weight: 600; }
+.research-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; overflow: hidden; }
+.research-card:hover{ transform: translateY(-5px); }
+.research-card-img{ height: 200px; object-fit: cover; }
+.research-card-title{ color: var(--primary); font-weight: 800; margin: 12px 0 8px; font-size: 18px; }
+.research-card-text{ color: var(--grey); font-size: 14px; }
+.research-date{ float: right; font-size: 13px; color: var(--grey); }
+.research-read-btn{ border-radius: 20px !important; font-weight: 600; }
+.join-research-section{ background: var(--primary); color: var(--white); }
+.join-title{ font-weight: 800; }
+.join-text{ opacity: 0.9; }
+.join-list{ list-style: none; padding: 0; }
+.join-list li{ margin-bottom: 8px; font-weight: 600; }
+.join-card{ border: none !important; border-radius: var(--card-radius); }
+.research-input{ border-radius: 10px !important; padding: 10px 14px !important; }
+.join-btn{ border-radius: 30px !important; padding: 11px !important; font-weight: 700; }
+
+/* ============ PRODUCTS PAGE CSS ============ */
+.products-hero{ background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200'); }
+.products-offer-bar{ background: var(--primary); color: var(--white); font-weight: 600; }
+.products-filter-section{ background: var(--light-bg); }
+.product-filter-btn{ border-radius: 30px !important; padding: 8px 18px !important; margin: 5px; font-weight: 600; }
+.product-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; overflow: hidden; position: relative; }
+.product-card:hover{ transform: translateY(-5px); }
+.product-badge{ position: absolute; top: 12px; left: 12px; background: var(--primary); color: var(--white); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 20px; z-index: 2; }
+.product-img{ height: 220px; object-fit: cover; }
+.product-title{ color: var(--primary); font-weight: 800; font-size: 18px; }
+.product-desc{ color: var(--grey); font-size: 14px; }
+.product-rating{ color: #f5a623; font-weight: 700; font-size: 14px; }
+.product-price{ font-weight: 800; font-size: 18px; color: var(--primary); }
+.product-price del{ color: var(--grey); font-size: 14px; font-weight: 400; }
+.product-off{ background: #e8f5e9; color: green; font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+.product-add-btn{ border-radius: 30px !important; font-weight: 700; margin-bottom: 8px; }
+.product-buy-btn{ border-radius: 30px !important; font-weight: 700; }
+.why-products-section{ background: var(--light-bg); }
+.why-product-box{ background: var(--white); border-radius: var(--card-radius); padding: 25px 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); height: 100%; }
+.why-product-box i{ font-size: 30px; color: var(--primary); margin-bottom: 10px; }
+.why-product-box h5{ font-weight: 800; color: var(--primary); }
+.cart-btn{ border-radius: 30px !important; font-weight: 700; }
+
+/* ============ SITEMAP PAGE CSS ============ */
+.sitemap-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
+.sitemap-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
+.sitemap-card h4{ color: var(--primary); font-weight: 800; margin-bottom: 15px; }
+.sitemap-list{ list-style: none; padding: 0; }
+.sitemap-list li{ margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
+.sitemap-list li:last-child{ border-bottom: none; }
+.sitemap-list a{ color: var(--dark); text-decoration: none; font-weight: 600; }
+.sitemap-list a:hover{ color: var(--primary); }
+.sitemap-help-card{ background: var(--light-bg); }
+.sitemap-btn{ border-radius: 30px !important; font-weight: 700; margin: 5px 5px 5px 0; }
+
+/* ===== My Booked Appointments ===== */
+.booked-section{ background:#f2f7ff; }
+.booked-heading{ font-weight:800; color:#0b3d91; font-size:28px; margin:0; }
+.booked-sub{ color:#5a6b84; margin:4px 0 0; }
+.booked-empty{ color:#5a6b84; background:#fff; padding:18px; border-radius:12px; border:1px dashed #b9cdf0; }
+.booked-card{ background:#fff; border-radius:16px; padding:20px; height:100%; box-shadow:0 8px 24px rgba(11,61,145,.08); border:1px solid #e2ebfb; position:relative; }
+.booked-card h4{ font-size:19px; font-weight:800; color:#0b3d91; margin:0 0 4px; }
+.booked-phone{ color:#5a6b84; font-size:14px; margin:0 0 12px; }
+.booked-row{ display:flex; gap:8px; font-size:14px; color:#24344d; margin-bottom:7px; }
+.booked-row i{ color:#0b74e8; width:18px; margin-top:3px; }
+.booked-row b{ min-width:62px; }
+.booked-badge{ display:inline-block; background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
+.booked-delete{ position:absolute; top:14px; right:14px; border:none; background:#ffebee; color:#d32f2f; width:34px; height:34px; border-radius:50%; }
+.booked-delete:hover{ background:#d32f2f; color:#fff; }
+
+/* ===== Clear All Confirm Box - Inline ===== */
+.clear-confirm-box{ background:#fff3cd; border:1px solid #ffca2a; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+.clear-confirm-box p{ margin:0; font-weight:600; color:#664d03; font-size:15px; }
+.clear-confirm-box p i{ color:#d39e00; }
+
+/* ============================================================ */
+/* ============ NEW MODERN CART DRAWER - START ============ */
+/* NOTE: Same website theme - Primary Blue + White. Only for cart drawer. */
+/* ============================================================ */
+.cart-drawer{ width: 420px !important; border: none !important; box-shadow: -10px 0 40px rgba(0,0,0,0.15); }
+.cart-drawer-header{ background: var(--primary); color: var(--white); padding: 18px 20px; }
+.cart-drawer-title{ font-weight: 800; font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.cart-drawer-title i{ color: var(--secondary); }
+.cart-drawer-count{ background: var(--white); color: var(--primary); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; margin-left: 4px; }
+.cart-drawer-close{ background-color: var(--white) !important; opacity: 1 !important; border-radius: 50% !important; width: 28px; height: 28px; }
+.cart-drawer-topbar{ display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: var(--light-bg); border-bottom: 1px solid #dbeafe; }
+.cart-topbar-text{ font-weight: 700; color: var(--primary); font-size: 14px; }
+.cart-topbar-text i{ color: var(--secondary); }
+.cart-remove-all-btn{ background: #ffebee !important; color: #d32f2f !important; border: 1px solid #ffcdd2 !important; border-radius: 20px !important; font-size: 12px !important; font-weight: 700 !important; padding: 5px 12px !important; }
+.cart-remove-all-btn:hover{ background: #d32f2f !important; color: var(--white) !important; }
+.cart-drawer-body{ padding: 16px 20px; background: #f8fbff; }
+.cart-empty-box{ text-align: center; padding: 40px 10px; background: var(--white); border: 1px dashed #b9cdf0; border-radius: 12px; }
+.cart-empty-icon{ font-size: 40px; color: #b9cdf0; margin-bottom: 12px; }
+.cart-empty-box h6{ font-weight: 800; color: var(--primary); }
+.cart-empty-box p{ color: var(--grey); font-size: 14px; margin: 0; }
+/* One cart item row */
+.cart-item-box{ display: flex; gap: 12px; background: var(--white); border: 1px solid #e2ebfb; border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(11,61,145,0.06); align-items: flex-start; }
+.cart-item-img{ width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.cart-item-info{ flex: 1; min-width: 0; }
+.cart-item-info h6{ font-size: 14px; font-weight: 800; color: var(--primary); margin: 0 0 2px; line-height: 1.3; }
+.cart-item-unit{ font-size: 12px; color: var(--grey); margin: 0 0 8px; }
+/* Quantity - / + buttons */
+.cart-qty-box{ display: inline-flex; align-items: center; gap: 0; border: 1px solid #dbeafe; border-radius: 30px; overflow: hidden; background: var(--light-bg); }
+.cart-qty-btn{ width: 30px; height: 30px; border: none; background: var(--white); color: var(--primary); font-weight: 800; font-size: 16px; line-height: 1; }
+.cart-qty-btn:hover{ background: var(--primary); color: var(--white); }
+.cart-qty-num{ min-width: 32px; text-align: center; font-weight: 800; color: var(--primary); font-size: 14px; }
+.cart-item-right{ text-align: right; flex-shrink: 0; }
+.cart-item-right b{ display: block; color: var(--primary); font-size: 14px; margin-bottom: 8px; }
+.cart-item-remove{ border: none; background: none; color: #d32f2f; font-size: 12px; font-weight: 700; padding: 0; }
+.cart-item-remove:hover{ text-decoration: underline; }
+/* Cart footer */
+.cart-drawer-footer{ padding: 16px 20px 20px; border-top: 1px solid #e2ebfb; background: var(--white); }
+.cart-total-row{ display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin-bottom: 6px; }
+.cart-total-row b{ color: var(--primary); font-size: 20px; }
+.cart-delivery-note{ font-size: 12px; color: var(--grey); text-align: center; }
+.cart-delivery-note i{ color: var(--primary); }
+.cart-order-btn{ border-radius: 30px !important; padding: 12px !important; font-weight: 800 !important; font-size: 15px !important; }
+.cart-add-more-btn{ border: 2px solid var(--primary) !important; color: var(--primary) !important; background: var(--white) !important; border-radius: 30px !important; padding: 10px !important; font-weight: 800 !important; margin-top: 10px !important; }
+.cart-add-more-btn:hover{ background: var(--primary) !important; color: var(--white) !important; }
+.cart-footer-note{ font-size: 12px; color: var(--grey); text-align: center; margin: 10px 0 0; }
+@media (max-width: 480px){ .cart-drawer{ width: 100% !important; } }
+/* ============ NEW MODERN CART DRAWER - END ============ */
+
+/* ===== MOBILE - FINAL FIX - All Pages ===== */
 @media (max-width: 768px){
-  .page-hero-title{ font-size: 34px; }
-}
+  /* Home Page - Video Hero */
+  .hero-section{ height: auto !important; min-height: 580px !important; max-height: none !important; padding: 110px 0 70px !important; }
+  .hero-video{ object-fit: cover !important; object-position: 50% 50% !important; }
+  .hero-title{ font-size: 34px !important; line-height: 1.25 !important; }
+  .hero-info{ font-size: 15px !important; line-height: 1.6 !important; }
 
-/* ============ APPOINTMENT PAGE CSS - Yahan se shuru ============ */
-
-.appointment-hero{
-  background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200');
-}
-.appointment-section{
-  background: var(--light-bg);
-}
-.appointment-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-.appointment-body{
-  padding: 30px !important;
-}
-.appointment-title{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 28px;
-}
-.appointment-subtitle{
-  color: var(--grey);
-  margin-bottom: 25px;
-}
-.appointment-form .form-label{
-  font-weight: 600;
-  font-size: 14px;
-}
-.appointment-input{
-  border-radius: 10px !important;
-  padding: 11px 14px !important;
-  border: 1px solid #ddd !important;
-}
-.appointment-input:focus{
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(10,77,140,0.12) !important;
-}
-.appointment-btn{
-  background: var(--primary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 13px !important;
-  font-size: 17px;
-  font-weight: 700;
-}
-.appointment-note{
-  text-align: center;
-  font-size: 13px;
-  color: var(--grey);
-  margin-top: 12px;
-}
-
-/* Right Side Info Box */
-.appointment-info-card{
-  background: var(--primary);
-  color: var(--white);
-  border-radius: var(--card-radius);
-  padding: 30px;
-  height: 100%;
-}
-.info-title{
-  font-weight: 800;
-  font-size: 22px;
-  margin-bottom: 15px;
-}
-.info-list{
-  list-style: none;
-  padding: 0;
-}
-.info-list li{
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.info-text{
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-.whatsapp-btn{
-  background: #25D366 !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 12px !important;
-  font-weight: 700;
-  margin-top: 15px;
-}
-
-/* ============ CONTACT PAGE CSS - Yahan se shuru ============ */
-
-.contact-hero{
-  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200');
-}
-.contact-info-section{
-  background: var(--light-bg);
-}
-.contact-info-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: 0.3s;
-}
-.contact-info-card:hover{
-  transform: translateY(-5px);
-}
-.contact-icon{
-  font-size: 40px;
-  margin-bottom: 10px;
-}
-.contact-info-title{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 20px;
-}
-.contact-info-text{
-  color: var(--grey);
-  font-size: 15px;
-}
-
-/* Contact Form */
-.contact-form-section{
-  background: var(--light-bg);
-}
-.contact-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-.contact-body{
-  padding: 30px !important;
-}
-.contact-title{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 26px;
-}
-.contact-subtitle{
-  color: var(--grey);
-  margin-bottom: 20px;
-}
-.contact-form .form-label{
-  font-weight: 600;
-  font-size: 14px;
-}
-.contact-input{
-  border-radius: 10px !important;
-  padding: 11px 14px !important;
-  border: 1px solid #ddd !important;
-}
-.contact-input:focus{
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(10,77,140,0.12) !important;
-}
-.contact-btn{
-  background: var(--primary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 13px !important;
-  font-weight: 700;
-  font-size: 16px;
-}
-
-/* Right Side - Map + Box */
-.contact-map-box{
-  margin-bottom: 20px;
-}
-.contact-side-box{
-  background: var(--white);
-  border-radius: var(--card-radius);
-  padding: 25px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-.side-title{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 20px;
-}
-.side-text{
-  color: var(--grey);
-  font-size: 15px;
-}
-.side-call-btn{
-  background: var(--primary) !important;
-  border: none !important;
-  border-radius: 30px;
-  padding: 11px !important;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.side-appoint-btn{
-  border-radius: 30px;
-  padding: 11px !important;
-  font-weight: 700;
-  margin-top: 10px;
-}
-
-/* ============ ABOUT PAGE CSS - Yahan se shuru ============ */
-.about-hero{
-  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200');
-}
-.about-img{
-  border-radius: var(--card-radius);
-}
-.about-title{
-  color: var(--primary);
-  font-weight: 800;
-}
-.about-text{
-  color: var(--grey);
-}
-.about-list{
-  list-style: none;
-  padding: 0;
-}
-.about-list li{
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.about-list li i{
-  color: var(--primary);
-  margin-right: 8px;
-}
-.about-btn{
-  border-radius: 30px !important;
-  padding: 10px 25px !important;
-  font-weight: 600;
-  margin-right: 8px;
-  margin-top: 10px;
-}
-.about-why-section{
-  background: var(--light-bg);
-}
-.about-why-title{
-  color: var(--primary);
-  font-weight: 800;
-}
-.about-why-subtitle{
-  color: var(--grey);
-}
-.about-why-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-.about-why-icon{
-  width: 60px;
-  height: 60px;
-  background: var(--light-bg);
-  color: var(--primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  margin: 0 auto 12px;
-}
-.about-why-card-title{
-  color: var(--primary);
-  font-weight: 800;
-}
-.about-why-card-text{
-  color: var(--grey);
-  font-size: 15px;
-}
-.about-mission-section{
-  background: var(--light-bg);
-}
-.about-mission-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  border-left: 5px solid var(--primary) !important;
-}
-.about-mission-title{
-  color: var(--primary);
-  font-weight: 800;
-}
-.about-mission-text{
-  color: var(--grey);
-}
-.about-cta-section{
-  background: var(--light-bg);
-}
-.about-cta-box{
-  background: var(--primary);
-  color: var(--white);
-  border-radius: var(--card-radius);
-  padding: 40px 20px;
-}
-.about-cta-title{
-  font-weight: 800;
-}
-.about-cta-btn{
-  border-radius: 30px !important;
-  padding: 10px 25px !important;
-  font-weight: 700;
-  margin: 5px;
-}
-@media (max-width: 768px){
-  .about-btn{
-    width: 100%;
-    margin-right: 0;
-  }
-}
-
-/* ============ DOCTORS PAGE CSS - Yahan se shuru ============ */
-.doctors-hero{
-  background-image: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=1200');
-}
-.doctors-section{
-  background: var(--light-bg);
-}
-.doctors-heading{
-  color: var(--primary);
-  font-weight: 800;
-}
-.doctors-subtitle{
-  color: var(--grey);
-}
-.doctors-card{
-  border: none !important;
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: 0.3s;
-}
-.doctors-card:hover{
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-}
-.doctors-img{
-  height: 280px;
-  object-fit: cover;
-}
-.doctors-name{
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 22px;
-}
-.doctors-special{
-  color: var(--secondary);
-  font-weight: 700;
-  font-size: 14px;
-}
-.doctors-exp, .doctors-time{
-  color: var(--grey);
-  font-size: 14px;
-  margin-bottom: 5px;
-}
-.doctors-exp i, .doctors-time i{
-  color: var(--primary);
-  margin-right: 5px;
-}
-.doctors-tags{
-  margin: 12px 0;
-}
-.doctors-tags span{
-  background: var(--light-bg);
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 30px;
-  display: inline-block;
-  margin: 2px;
-}
-.doctors-btn{
-  border-radius: 30px !important;
-  padding: 9px 18px !important;
-  font-weight: 600;
-  font-size: 14px;
-  margin: 3px;
-}
-.doctors-cta-section{
-  background: var(--light-bg);
-}
-.doctors-cta-box{
-  background: var(--primary);
-  color: var(--white);
-  border-radius: var(--card-radius);
-  padding: 40px 20px;
-}
-.doctors-cta-title{
-  font-weight: 800;
-}
-.doctors-cta-btn{
-  border-radius: 30px !important;
-  padding: 10px 25px !important;
-  font-weight: 700;
-  margin: 5px;
-}
-
-/* ============ GALLERY PAGE CSS - Yahan se shuru ============ */
-.gallery-hero{
-  background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200');
-}
-.gallery-section{
-  background: var(--light-bg);
-}
-.gallery-heading{
-  color: var(--primary);
-  font-weight: 800;
-}
-.gallery-subtitle{
-  color: var(--grey);
-}
-.gallery-filter-btn{
-  background: var(--white) !important;
-  color: var(--primary) !important;
-  border: 1px solid var(--primary) !important;
-  border-radius: 30px !important;
-  padding: 8px 22px !important;
-  font-weight: 600;
-  margin: 4px;
-}
-.gallery-filter-btn.active{
-  background: var(--primary) !important;
-  color: var(--white) !important;
-}
-.gallery-card{
-  position: relative;
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: 0.3s;
-  height: 280px;
-}
-.gallery-card:hover{
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-}
-.gallery-img{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.gallery-text{
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 15px;
-  color: var(--white);
-  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
-}
-.gallery-text h5{
-  font-weight: 800;
-  margin: 0;
-}
-.gallery-text p{
-  margin: 0;
-  font-size: 14px;
-  opacity: 0.9;
-}
-.gallery-cta-section{
-  background: var(--light-bg);
-}
-.gallery-cta-box{
-  background: var(--primary);
-  color: var(--white);
-  border-radius: var(--card-radius);
-  padding: 40px 20px;
-}
-.gallery-cta-title{
-  font-weight: 800;
-}
-.gallery-cta-btn{
-  border-radius: 30px !important;
-  padding: 10px 25px !important;
-  font-weight: 700;
-  margin: 5px;
+  /* Baaki Pages - Page Hero */
+  .page-hero{ height: auto !important; min-height: 300px !important; padding: 80px 0 50px !important; background-size: cover !important; background-position: center center !important; }
+  .page-hero-title{ font-size: 30px !important; line-height: 1.3 !important; }
 }

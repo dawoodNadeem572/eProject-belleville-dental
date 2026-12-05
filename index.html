@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- FAVICON - Your One -->
+  <!-- FAVICON - Tumhara Wahi -->
   <link rel="shortcut icon" href="images/favicon.jfif" type="image/x-icon">
   <title>Belleville Dental - Bright Smile, Healthy Life</title>
-<!-- FONT AWESOME ICONS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- AOS SCROLL ANIMATION -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <!-- BOOTSTRAP CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- CUSTOM CSS -->
@@ -15,11 +17,20 @@
 </head>
 <body>
 
+<!-- ================= TOP BAR START ================= -->
+<!-- Bootstrap: d-flex + Custom: top-bar -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center top-bar-container">
+    <span><i class="fa-solid fa-calendar-day"></i> <span id="topDate">--</span> | <i class="fa-solid fa-clock"></i> <span id="topTime">--</span></span>
+    <span><i class="fa-solid fa-location-dot"></i> <span id="topLocation">Karachi, Pakistan</span> &nbsp; | &nbsp; <i class="fa-solid fa-eye"></i> Visitors: <b id="visitorCount">0</b></span>
+  </div>
+</div>
+<!-- ================= TOP BAR END ================= -->
+
 <!-- ================= NAVBAR START ================= -->
-<!-- Bootstrap class: navbar + Custom class: main-navbar -->
+<!-- Bootstrap: navbar + Custom: main-navbar -->
 <nav class="navbar navbar-expand-lg sticky-top main-navbar">
   <div class="container nav-container">
-    <!-- LOGO ICON - Icon Instead of Name -->
     <a class="navbar-brand logo-brand" href="index.html">
       <img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img">
     </a>
@@ -30,138 +41,129 @@
       <ul class="navbar-nav ms-auto nav-list">
         <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="professional.html">Professional</a></li>
+        <li class="nav-item"><a class="nav-link" href="patient.html">Patient Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="appointment.html">Book Appointment</a></li>
+        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html">Book Appointment</a></li>
+         <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Your Appointment</a></li>
       </ul>
     </div>
   </div>
 </nav>
 <!-- ================= NAVBAR END ================= -->
 
-<!-- ================= HERO SECTION START ================= -->
-<!-- Bootstrap class: d-flex + Custom class: hero-section -->
+<!-- ================= HERO START ================= -->
+<!-- Bootstrap: d-flex + Custom: hero-section -->
 <section class="d-flex align-items-center justify-content-center text-center hero-section">
   <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg">
     <source src="videos/hero.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
-
   <div class="container hero-content">
     <p class="hero-small-text">WELCOME TO BELLEVILLE DENTAL</p>
-    <h1 class="hero-title">Bright Smile, <span>Healthy Life</span></h1>
+    <!-- LINE BY LINE - Pehli line phir dusri line -->
+    <h1 class="hero-title line-animation">
+      <span class="line"><span class="line-inner">Bright Smile,</span></span>
+      <span class="line"><span class="line-inner">Healthy <span>Life</span></span></span>
+    </h1>
     <p class="hero-info">Your trusted dental clinic in Karachi. With expert doctors, modern equipment, and affordable prices - give your smile a new life today.</p>
     <div class="hero-buttons">
-      <a href="appointment.html" class="btn btn-primary hero-btn1">Book Appointment</a>
-      <a href="services.html" class="btn btn-outline-light hero-btn2">Our Services</a>
+      <a href="contact.html" class="btn btn-primary hero-btn1">Book Appointment</a>
+      <a href="patient.html" class="btn btn-outline-light hero-btn2">Patient Education</a>
     </div>
   </div>
 </section>
 <!-- ================= HERO END ================= -->
 
-<!-- ================= 6 CARDS SECTION START ================= -->
-<!-- Bootstrap: container + row + Custom class: quick-section -->
+<!-- ================= COUNTER SECTION START ================= -->
+<!-- Bootstrap: container + row + Custom: counter-section -->
+<section class="py-5 counter-section">
+  <div class="container counter-container">
+    <div class="row text-center g-4 counter-row">
+      <div class="col-md-3 col-6" data-aos="fade-up"><div class="counter-box"><h2><span class="counter" data-target="10">0</span>+</h2><p>Years Experience</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100"><div class="counter-box"><h2><span class="counter" data-target="5000">0</span>+</h2><p>Happy Patients</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200"><div class="counter-box"><h2><span class="counter" data-target="15">0</span>+</h2><p>Expert Doctors</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300"><div class="counter-box"><h2><span class="counter" data-target="98">0</span>%</h2><p>Satisfaction</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ================= COUNTER END ================= -->
+
+<!-- ================= 6 CARDS START ================= -->
+<!-- Bootstrap: container + row + Custom: quick-section -->
 <section class="py-5 quick-section">
   <div class="container quick-container">
-    <div class="text-center mb-5 quick-heading">
+    <div class="text-center mb-5 quick-heading" data-aos="fade-up">
       <h2>Explore Our Clinic</h2>
       <p>Visit every page in just one click</p>
     </div>
-
     <div class="row g-4 cards-row">
-
-      <!-- Card 1 - About -->
-      <div class="col-md-4 col-sm-6">
-        <a href="about.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>About Us</h3><p>Our Story</p></div>
-        </a>
-      </div>
-
-      <!-- Card 2 - Services -->
-      <div class="col-md-4 col-sm-6">
-        <a href="services.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>Our Services</h3><p>Cleaning, Whitening & More</p></div>
-        </a>
-      </div>
-
-      <!-- Card 3 - Find Doctor -->
-      <div class="col-md-4 col-sm-6">
-        <a href="doctors.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>Find Doctor</h3><p>Expert Doctors</p></div>
-        </a>
-      </div>
-
-      <!-- Card 4 - Appointment -->
-      <div class="col-md-4 col-sm-6">
-        <a href="appointment.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>Appointment</h3><p>Book Your Slot</p></div>
-        </a>
-      </div>
-
-      <!-- Card 5 - Gallery -->
-      <div class="col-md-4 col-sm-6">
-        <a href="gallery.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>Gallery</h3><p>Smile Gallery</p></div>
-        </a>
-      </div>
-
-      <!-- Card 6 - Contact -->
-      <div class="col-md-4 col-sm-6">
-        <a href="contact.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600');">
-          <div class="card-overlay"></div>
-          <div class="card-text"><h3>Contact Us</h3><p>Visit / Call Us</p></div>
-        </a>
-      </div>
-
+      <div class="col-md-4 col-sm-6" data-aos="fade-up"><a href="about.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>About Us</h3><p>Our Story + Gallery</p></div></a></div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100"><a href="professional.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>Professional</h3><p>Courses & Resources</p></div></a></div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200"><a href="patient.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>Patient Education</h3><p>Cavity, Gum Disease & More</p></div></a></div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up"><a href="research.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>Research</h3><p>Documents & Videos</p></div></a></div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100"><a href="products.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>Products</h3><p>Toothpaste, Brushes & Rating ★</p></div></a></div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200"><a href="contact.html" class="quick-card" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600');"><div class="card-overlay"></div><div class="card-text"><h3>Contact Us</h3><p>Queries + Appointment</p></div></a></div>
     </div>
   </div>
 </section>
 <!-- ================= 6 CARDS END ================= -->
 
 <!-- ================= FOOTER START ================= -->
-<!-- Bootstrap: container + row + Custom class: main-footer -->
 <footer class="pt-5 pb-3 main-footer">
   <div class="container footer-container">
     <div class="row footer-row">
-      <div class="col-md-4 footer-about">
-        <img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img">
-        <p>Caring for the smiles of Karachi for over 10 years.</p>
-      </div>
-      <div class="col-md-4 footer-links">
+      
+     <div class="col-md-3 footer-about"><img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img"><p class="footer-about-text">Belleville Dental is a trusted dental clinic on Main Tariq Road, Karachi. For over 10 years, we have been helping families smile with confidence through painless treatments, modern equipment and honest pricing.</p><p class="footer-about-text">From cleaning, filling and braces to whitening, implants and kids dental care - we treat every patient like family.</p><p class="footer-rating">★★★★★ <small>4.9 / 5 Rated by 5000+ Patients</small></p></div>
+
+      <div class="col-md-3 footer-links">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="doctors.html">Doctors</a></li>
-          <li><a href="appointment.html">Appointment</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="professional.html">Professional Education</a></li>
+          <li><a href="patient.html">Patient Education</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
-      <div class="col-md-4 footer-contact">
+      <div class="col-md-3 footer-links">
+        <h4>More Links</h4>
+        <ul>
+          <li><a href="about.html#gallery">Gallery</a></li>
+          <li><a href="contact.html#queries">Queries / FAQ</a></li>
+          <li><a href="professional.html">Courses</a></li>
+          <li><a href="professional.html">Help Documents</a></li>
+          <li><a href="sitemap.html">Site Map</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 footer-contact">
         <h4>Contact</h4>
         <p><a href="https://www.google.com/maps?q=Tariq+Road+Karachi" target="_blank"><i class="fa-solid fa-location-dot"></i> Main Tariq Road, Karachi</a></p>
         <p><a href="tel:02134567890"><i class="fa-solid fa-phone"></i> 021-34567890</a></p>
         <p><a href="https://wa.me/923152433976" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03152433976 (WhatsApp)</a></p>
+        <p><a href="mailto:info@bellevilledental.com"><i class="fa-solid fa-envelope"></i> info@bellevilledental.com</a></p>
         <p><i class="fa-solid fa-clock"></i> Mon - Sat: 10 AM - 09 PM</p>
       </div>
     </div>
     <hr>
-    <p class="text-center footer-copy">© 2026 Belleville Dental. All Rights Reserved.</p>
+    <p class="text-center footer-copy">© 2026 Belleville Dental. All Rights Reserved. | <a href="sitemap.html">Site Map</a></p>
   </div>
 </footer>
 <!-- ================= FOOTER END ================= -->
 
-<!-- JQUERY -->
+<!-- ================= TICKER START ================= -->
+<div class="ticker-bar">
+  <div class="ticker-text" id="tickerText">Loading date, time & location...</div>
+</div>
+<!-- ================= TICKER END ================= -->
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- CUSTOM JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

@@ -3,64 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- FAVICON -->
   <link rel="shortcut icon" href="images/favicon.jfif" type="image/x-icon">
   <title>About Us - Belleville Dental</title>
-  <!-- FONT AWESOME ICONS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- BOOTSTRAP CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- CUSTOM CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ================= NAVBAR START ================= -->
-<!-- Bootstrap: navbar + Tumhari class: main-navbar -->
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center top-bar-container">
+    <span><i class="fa-solid fa-calendar-day"></i> <span id="topDate">--</span> | <i class="fa-solid fa-clock"></i> <span id="topTime">--</span></span>
+    <span><i class="fa-solid fa-location-dot"></i> <span id="topLocation">Karachi, Pakistan</span> &nbsp; | &nbsp; <i class="fa-solid fa-eye"></i> Visitors: <b id="visitorCount">0</b></span>
+  </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<!-- Bootstrap: navbar + Custom: main-navbar -->
 <nav class="navbar navbar-expand-lg sticky-top main-navbar">
   <div class="container nav-container">
-    <a class="navbar-brand logo-brand" href="index.html">
-      <img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img">
-    </a>
-    <button class="navbar-toggler nav-btn" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <a class="navbar-brand logo-brand" href="index.html"><img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img"></a>
+    <button class="navbar-toggler nav-btn" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse menu-links" id="menu">
       <ul class="navbar-nav ms-auto nav-list">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="professional.html">Professional</a></li>
+        <li class="nav-item"><a class="nav-link" href="patient.html">Patient Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="appointment.html">Book Appointment</a></li>
+        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html">Book Appointment</a></li>
+        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Your Appointment</a></li>
       </ul>
     </div>
   </div>
 </nav>
-<!-- ================= NAVBAR END ================= -->
 
-<!-- ================= PAGE HERO START ================= -->
-<!-- Bootstrap: d-flex + Tumhari class: page-hero -->
+<!-- ================= PAGE HERO ================= -->
+<!-- Bootstrap: d-flex + Custom: page-hero -->
 <section class="d-flex align-items-center justify-content-center text-center page-hero about-hero">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <h1 class="page-hero-title">About Us</h1>
+    <!-- LINE BY LINE -->
+    <h1 class="page-hero-title line-animation">
+      <span class="line"><span class="line-inner">About Our</span></span>
+      <span class="line"><span class="line-inner">Clinic</span></span>
+    </h1>
     <p class="page-hero-info">Caring for the smiles of Karachi for over 10 years.</p>
     <p class="page-hero-breadcrumb"><a href="index.html">Home</a> / About</p>
   </div>
 </section>
-<!-- ================= PAGE HERO END ================= -->
 
-<!-- ================= ABOUT CLINIC START ================= -->
-<!-- Bootstrap: container + row -->
+<!-- ================= ABOUT CLINIC ================= -->
 <section class="py-5 about-section">
   <div class="container">
     <div class="row g-4 align-items-center">
-      <div class="col-lg-6">
-        <img src="images/clinic.jpg" alt="Belleville Dental Clinic" class="img-fluid about-img">
-      </div>
-      <div class="col-lg-6">
+      <div class="col-lg-6" data-aos="fade-right"><img src="images/clinic.jpg" alt="Belleville Dental Clinic" class="img-fluid about-img"></div>
+      <div class="col-lg-6" data-aos="fade-left">
         <h2 class="about-title">Welcome To Belleville Dental</h2>
         <p class="about-text">Belleville Dental is one of the most trusted dental clinics in Karachi. We started with one simple goal - to give every patient a healthy and beautiful smile without pain and without fear.</p>
         <p class="about-text">Our team uses modern machines, clean tools and gentle treatment. From a small cleaning to a full implant, we treat every patient like family.</p>
@@ -70,159 +72,109 @@
           <li><i class="fa-solid fa-circle-check"></i> Expert and Friendly Doctors</li>
           <li><i class="fa-solid fa-circle-check"></i> Clean and Safe Clinic</li>
         </ul>
-        <a href="doctors.html" class="btn btn-primary about-btn"><i class="fa-solid fa-user-doctor"></i> Meet Our Doctors</a>
-        <a href="appointment.html" class="btn btn-outline-primary about-btn"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+        <a href="#team" class="btn btn-primary about-btn"><i class="fa-solid fa-user-doctor"></i> Meet Our Doctors</a>
+        <a href="contact.html" class="btn btn-outline-primary about-btn"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
       </div>
     </div>
   </div>
 </section>
-<!-- ================= ABOUT CLINIC END ================= -->
 
-<!-- ================= WHY CHOOSE US START ================= -->
-<!-- Bootstrap: container + row -->
+<!-- ================= COUNTER ================= -->
+<section class="pb-5 counter-section">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-3 col-6" data-aos="fade-up"><div class="counter-box"><h2><span class="counter" data-target="10">0</span>+</h2><p>Years Experience</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100"><div class="counter-box"><h2><span class="counter" data-target="5000">0</span>+</h2><p>Happy Patients</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200"><div class="counter-box"><h2><span class="counter" data-target="15">0</span>+</h2><p>Expert Doctors</p></div></div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300"><div class="counter-box"><h2><span class="counter" data-target="98">0</span>%</h2><p>Satisfaction</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
 <section class="py-5 about-why-section">
   <div class="container">
-    <div class="text-center mb-4">
-      <h2 class="about-why-title">Why Choose Belleville Dental?</h2>
-      <p class="about-why-subtitle">We do not just treat teeth. We take care of you.</p>
-    </div>
+    <div class="text-center mb-4" data-aos="fade-up"><h2 class="about-why-title">Why Choose Belleville Dental?</h2><p class="about-why-subtitle">We do not just treat teeth. We take care of you.</p></div>
     <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-user-doctor"></i></div>
-            <h5 class="about-why-card-title">Expert Doctors</h5>
-            <p class="about-why-card-text">Our doctors have 10+ years of experience in all types of dental treatment.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-            <h5 class="about-why-card-title">Painless Treatment</h5>
-            <p class="about-why-card-text">We use modern methods so you feel no pain during your treatment.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h5 class="about-why-card-title">100% Clean & Safe</h5>
-            <p class="about-why-card-text">Every tool is sterilized. Your safety is our first priority.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
-            <h5 class="about-why-card-title">Fair Prices</h5>
-            <p class="about-why-card-text">Clear prices. No hidden charges. Best treatment at fair price.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-clock"></i></div>
-            <h5 class="about-why-card-title">On Time Service</h5>
-            <p class="about-why-card-text">Your time is fixed. No long waiting, no queue.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 text-center about-why-card">
-          <div class="card-body">
-            <div class="about-why-icon"><i class="fa-solid fa-comments"></i></div>
-            <h5 class="about-why-card-title">Free First Advice</h5>
-            <p class="about-why-card-text">First checkup and advice is free. Ask anything on WhatsApp.</p>
-          </div>
-        </div>
-      </div>
+      <div class="col-md-4" data-aos="fade-up"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-user-doctor"></i></div><h5 class="about-why-card-title">Expert Doctors</h5><p class="about-why-card-text">Our doctors have 10+ years of experience in all types of dental treatment.</p></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><h5 class="about-why-card-title">Painless Treatment</h5><p class="about-why-card-text">We use modern methods so you feel no pain during your treatment.</p></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-shield-halved"></i></div><h5 class="about-why-card-title">100% Clean & Safe</h5><p class="about-why-card-text">Every tool is sterilized. Your safety is our first priority.</p></div></div></div>
+      <div class="col-md-4" data-aos="fade-up"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-money-bill-wave"></i></div><h5 class="about-why-card-title">Fair Prices</h5><p class="about-why-card-text">Clear prices. No hidden charges. Best treatment at fair price.</p></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-clock"></i></div><h5 class="about-why-card-title">On Time Service</h5><p class="about-why-card-text">Your time is fixed. No long waiting, no queue.</p></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="card h-100 text-center about-why-card"><div class="card-body"><div class="about-why-icon"><i class="fa-solid fa-comments"></i></div><h5 class="about-why-card-title">Free First Advice</h5><p class="about-why-card-text">First checkup and advice is free. Ask anything on WhatsApp.</p></div></div></div>
     </div>
   </div>
 </section>
-<!-- ================= WHY CHOOSE US END ================= -->
 
-<!-- ================= MISSION / VISION START ================= -->
-<!-- Bootstrap: container + row -->
+<!-- ================= OUR TEAM - Pehle Doctors Page Tha ================= -->
+<section class="py-5 doctors-section" id="team">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up"><h2 class="doctors-heading">Meet Our Expert Doctors</h2><p class="doctors-subtitle">Friendly, experienced and gentle with every patient.</p></div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up"><div class="card h-100 doctors-card"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600" class="doctors-img" alt="Dr. Ayesha Khan"><div class="card-body text-center"><h5 class="doctors-name">Dr. Ayesha Khan</h5><p class="doctors-special">Orthodontist - Braces Specialist</p><p class="doctors-exp"><i class="fa-solid fa-award"></i> 12 Years Experience</p><p>★★★★★ <small>4.9 (210 reviews)</small></p><div class="doctors-tags"><span>Braces</span><span>Aligners</span></div><a href="contact.html" class="btn btn-primary doctors-btn">Book Appointment</a></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="card h-100 doctors-card"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600" class="doctors-img" alt="Dr. Ahmed Raza"><div class="card-body text-center"><h5 class="doctors-name">Dr. Ahmed Raza</h5><p class="doctors-special">Implant Specialist</p><p class="doctors-exp"><i class="fa-solid fa-award"></i> 10 Years Experience</p><p>★★★★★ <small>4.8 (180 reviews)</small></p><div class="doctors-tags"><span>Implant</span><span>Root Canal</span></div><a href="contact.html" class="btn btn-primary doctors-btn">Book Appointment</a></div></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="card h-100 doctors-card"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600" class="doctors-img" alt="Dr. Sana Malik"><div class="card-body text-center"><h5 class="doctors-name">Dr. Sana Malik</h5><p class="doctors-special">Kids Dentist</p><p class="doctors-exp"><i class="fa-solid fa-award"></i> 8 Years Experience</p><p>★★★★★ <small>5.0 (150 reviews)</small></p><div class="doctors-tags"><span>Kids Care</span><span>Cleaning</span></div><a href="contact.html" class="btn btn-primary doctors-btn">Book Appointment</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY - Pehle Gallery Page Tha ================= -->
+<section class="py-5 gallery-section" id="gallery">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up"><h2 class="gallery-heading">Our Smile Gallery</h2><p class="gallery-subtitle">Take a look inside our clinic.</p>
+      <div class="mt-3">
+        <button class="btn gallery-filter-btn active" data-filter="all">All</button>
+        <button class="btn gallery-filter-btn" data-filter="clinic">Clinic</button>
+        <button class="btn gallery-filter-btn" data-filter="treatment">Treatment</button>
+        <button class="btn gallery-filter-btn" data-filter="smile">Smile Results</button>
+      </div>
+    </div>
+    <div class="row g-4" id="galleryGrid">
+      <div class="col-md-4 gallery-item" data-category="clinic" data-aos="fade-up"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600" class="gallery-img"><div class="gallery-text"><h5>Modern Clinic</h5><p>Clinic</p></div></div></div>
+      <div class="col-md-4 gallery-item" data-category="treatment" data-aos="fade-up" data-aos-delay="100"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600" class="gallery-img"><div class="gallery-text"><h5>Gentle Treatment</h5><p>Treatment</p></div></div></div>
+      <div class="col-md-4 gallery-item" data-category="smile" data-aos="fade-up" data-aos-delay="200"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600" class="gallery-img"><div class="gallery-text"><h5>Bright Smile</h5><p>Smile Results</p></div></div></div>
+      <div class="col-md-4 gallery-item" data-category="clinic" data-aos="fade-up"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600" class="gallery-img"><div class="gallery-text"><h5>Waiting Area</h5><p>Clinic</p></div></div></div>
+      <div class="col-md-4 gallery-item" data-category="treatment" data-aos="fade-up" data-aos-delay="100"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600" class="gallery-img"><div class="gallery-text"><h5>Checkup Room</h5><p>Treatment</p></div></div></div>
+      <div class="col-md-4 gallery-item" data-category="smile" data-aos="fade-up" data-aos-delay="200"><div class="gallery-card"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" class="gallery-img"><div class="gallery-text"><h5>Happy Patient</h5><p>Smile Results</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION / VISION ================= -->
 <section class="pb-5 about-mission-section">
   <div class="container">
     <div class="row g-4">
-      <div class="col-md-6">
-        <div class="card h-100 about-mission-card">
-          <div class="card-body">
-            <h5 class="about-mission-title"><i class="fa-solid fa-bullseye"></i> Our Mission</h5>
-            <p class="about-mission-text">To give every person in Karachi a healthy smile with honest advice, gentle treatment and fair prices.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card h-100 about-mission-card">
-          <div class="card-body">
-            <h5 class="about-mission-title"><i class="fa-solid fa-eye"></i> Our Vision</h5>
-            <p class="about-mission-text">To become the most trusted dental clinic in Karachi, where patients come without fear and leave with a smile.</p>
-          </div>
-        </div>
-      </div>
+      <div class="col-md-6" data-aos="fade-right"><div class="card h-100 about-mission-card"><div class="card-body"><h5 class="about-mission-title"><i class="fa-solid fa-bullseye"></i> Our Mission</h5><p class="about-mission-text">To give every person in Karachi a healthy smile with honest advice, gentle treatment and fair prices.</p></div></div></div>
+      <div class="col-md-6" data-aos="fade-left"><div class="card h-100 about-mission-card"><div class="card-body"><h5 class="about-mission-title"><i class="fa-solid fa-eye"></i> Our Vision</h5><p class="about-mission-text">To become the most trusted dental clinic in Karachi, where patients come without fear and leave with a smile.</p></div></div></div>
     </div>
   </div>
 </section>
-<!-- ================= MISSION / VISION END ================= -->
 
-<!-- ================= CTA START ================= -->
-<!-- Bootstrap: container -->
+<!-- ================= CTA ================= -->
 <section class="pb-5 about-cta-section">
-  <div class="container">
-    <div class="text-center about-cta-box">
-      <h2 class="about-cta-title">Want A Healthy Smile?</h2>
-      <p class="about-cta-text">Book your free first checkup today. It takes only 1 minute.</p>
-      <a href="appointment.html" class="btn btn-primary about-cta-btn"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
-      <a href="https://wa.me/923152433976?text=Hello%20Belleville%20Dental,%20I%20want%20to%20know%20more%20about%20your%20clinic" target="_blank" class="btn btn-success about-cta-btn"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
-    </div>
-  </div>
+  <div class="container"><div class="text-center about-cta-box" data-aos="zoom-in"><h2 class="about-cta-title">Want A Healthy Smile?</h2><p class="about-cta-text">Book your free first checkup today. It takes only 1 minute.</p><a href="contact.html" class="btn btn-primary about-cta-btn"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a><a href="https://wa.me/923152433976" target="_blank" class="btn btn-success about-cta-btn"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a></div></div>
 </section>
-<!-- ================= CTA END ================= -->
 
-<!-- ================= FOOTER START ================= -->
-<!-- Bootstrap: container + row + Tumhari class: main-footer -->
+<!-- ================= FOOTER ================= -->
 <footer class="pt-5 pb-3 main-footer">
   <div class="container footer-container">
     <div class="row footer-row">
-      <div class="col-md-4 footer-about">
-        <img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img">
-        <p>Caring for the smiles of Karachi for over 10 years.</p>
-      </div>
-      <div class="col-md-4 footer-links">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="doctors.html">Doctors</a></li>
-          <li><a href="appointment.html">Appointment</a></li>
-        </ul>
-      </div>
-      <div class="col-md-4 footer-contact">
-        <h4>Contact</h4>
-        <p><a href="https://www.google.com/maps?q=Tariq+Road+Karachi" target="_blank"><i class="fa-solid fa-location-dot"></i> Main Tariq Road, Karachi</a></p>
-        <p><a href="tel:02134567890"><i class="fa-solid fa-phone"></i> 021-34567890</a></p>
-        <p><a href="https://wa.me/923152433976" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03152433976 (WhatsApp)</a></p>
-        <p><i class="fa-solid fa-clock"></i> Mon - Sat: 10 AM - 09 PM</p>
-      </div>
-    </div>
-    <hr>
-    <p class="text-center footer-copy">© 2026 Belleville Dental. All Rights Reserved.</p>
+
+      <div class="col-md-3 footer-about"><img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img"><p class="footer-about-text">Belleville Dental is a trusted dental clinic on Main Tariq Road, Karachi. For over 10 years, we have been helping families smile with confidence through painless treatments, modern equipment and honest pricing.</p><p class="footer-about-text">From cleaning, filling and braces to whitening, implants and kids dental care - we treat every patient like family.</p><p class="footer-rating">★★★★★ <small>4.9 / 5 Rated by 5000+ Patients</small></p></div>
+
+      <div class="col-md-3 footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="professional.html">Professional Education</a></li><li><a href="patient.html">Patient Education</a></li><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="col-md-3 footer-links"><h4>More Links</h4><ul><li><a href="about.html#gallery">Gallery</a></li><li><a href="contact.html#queries">Queries / FAQ</a></li><li><a href="professional.html">Courses</a></li><li><a href="professional.html">Help Documents</a></li><li><a href="sitemap.html">Site Map</a></li></ul></div>
+      <div class="col-md-3 footer-contact"><h4>Contact</h4><p><a href="https://www.google.com/maps?q=Tariq+Road+Karachi" target="_blank"><i class="fa-solid fa-location-dot"></i> Main Tariq Road, Karachi</a></p><p><a href="tel:02134567890"><i class="fa-solid fa-phone"></i> 021-34567890</a></p><p><a href="https://wa.me/923152433976" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03152433976 (WhatsApp)</a></p><p><a href="mailto:info@bellevilledental.com"><i class="fa-solid fa-envelope"></i> info@bellevilledental.com</a></p><p><i class="fa-solid fa-clock"></i> Mon - Sat: 10 AM - 09 PM</p></div>
+    </div><hr><p class="text-center footer-copy">© 2026 Belleville Dental. All Rights Reserved. | <a href="sitemap.html">Site Map</a></p>
   </div>
 </footer>
-<!-- ================= FOOTER END ================= -->
 
-<!-- JQUERY -->
+<!-- ================= TICKER ================= -->
+<div class="ticker-bar"><div class="ticker-text" id="tickerText">Loading date, time & location...</div></div>
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- CUSTOM JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
