@@ -460,3 +460,21 @@ body{ padding-bottom: 38px; }
     margin-bottom: 0 !important;
   }
 }
+
+/* Hero Buttons - Mobile Fix */
+@media (max-width: 576px){
+  .hero-buttons{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    align-items: center !important;
+  }
+  .hero-buttons .btn{
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+  .hero-buttons .hero-btn{
+    margin-bottom: 14px !important;
+  }
+}
