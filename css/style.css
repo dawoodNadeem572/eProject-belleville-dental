@@ -37,7 +37,9 @@ body{ padding-bottom: 38px; }
 /* ============ NAVBAR ============ */
 .main-navbar{ background: var(--white) !important; box-shadow: 0 2px 15px rgba(0,0,0,0.1); padding: 8px 0; }
 .logo-brand{ padding: 0; display: flex; align-items: center; }
-.logo-img{ width: var(--logo-size); height: var(--logo-size); object-fit: cover; border-radius: 50%; }
+.logo-img{ width: 70px; height: 70px; object-fit: cover; border-radius: 50%; box-shadow: 1px  1px 7px var(--primary); }
+.brand-name{ color: var(--primary); }
+
 .nav-list .nav-link{ color: var(--black) !important; font-weight: 600; margin: 0 4px; position: relative; transition: 0.3s; }
 .nav-list .nav-link::after{ content:''; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--secondary); transition: 0.3s; border-radius: 5px; }
 .nav-list .nav-link:hover, .nav-list .nav-link.active{ color: var(--primary) !important; }
@@ -305,7 +307,7 @@ body{ padding-bottom: 38px; }
 .why-product-box{ background: var(--white); border-radius: var(--card-radius); padding: 25px 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); height: 100%; }
 .why-product-box i{ font-size: 30px; color: var(--primary); margin-bottom: 10px; }
 .why-product-box h5{ font-weight: 800; color: var(--primary); }
-.cart-btn{ border-radius: 30px !important; font-weight: 700; }
+.cart-btn{ border-radius: 30px !important; font-weight: 700; width: 120px;}
 
 /* ============================================================ */
 /* ============ NEW MODERN CART DRAWER - START ============ */
@@ -490,3 +492,16 @@ body{ padding-bottom: 38px; }
 .hero-text-side .hero-info{margin-left:auto !important;margin-right:auto !important}
 .float-tooth{font-size:90px !important;order:-1}
 }
+
+/* ===== DOCTORS CAROUSEL ===== */
+.doctors-section{padding-left:0 !important;padding-right:0 !important;overflow:hidden}
+.doctors-section .container{max-width:100% !important;padding-left:8px !important;padding-right:8px !important;margin:0 !important}
+.doctors-section .text-center{padding-left:15px;padding-right:15px}
+.doctors-track{display:flex !important;gap:12px;overflow-x:auto;scroll-behavior:auto;padding:10px 4px 18px;scrollbar-width:none;-ms-overflow-style:none}
+.doctors-track::-webkit-scrollbar{display:none}
+.doctors-track{cursor:grab}
+.doctors-track:active{cursor:grabbing}
+.doctors-slide{flex:0 0 calc(33.333% - 8px);min-width:0}
+.doctors-slide .doctors-card{height:100%}
+@media(max-width:991px){.doctors-slide{flex:0 0 calc(50% - 6px)}}
+@media(max-width:576px){.doctors-slide{flex:0 0 85%}}

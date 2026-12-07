@@ -444,3 +444,76 @@ document.addEventListener('DOMContentLoaded', function(){
 /*  Is page ka alag JS nahi hai.                                      */
 /*  Sirf Common wala chalta hai - Top Bar + Ticker + Counter          */
 /* ================================================================== */
+
+/* ===== DOCTORS CAROUSEL  - Mobile Auto  ===== */
+document.addEventListener('DOMContentLoaded', function(){
+  const section = document.getElementById('team');
+  const track = document.getElementById('doctorsTrack');
+  if(!section || !track) return;
+
+  let dir = 0, speed = 7;
+  let isDown = false, startX = 0, startScroll = 0, moved = false;
+  let lastTouch = 0;
+
+  // --- DESKTOP: Mouse left / right ---
+  section.addEventListener('mousemove', function(e){
+    if(window.innerWidth <= 768) return;
+    const r = section.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    if(x < r.width * 0.20){ dir = -1; }
+    else if(x > r.width * 0.80){ dir = 1; }
+    else { dir = 0; }
+  });
+  section.addEventListener('mouseleave', function(){ dir = 0; });
+
+  // --- MAIN LOOP - Ek hi loop sab chalata hai ---
+  function loop(){
+    const isMobile = window.innerWidth <= 768;
+    const now = Date.now();
+    const touching = isDown || (now - lastTouch < 2500); // haath lagane ke 2.5 sec tak auto band
+
+    if(isMobile){
+      // MOBILE: Haath nahi lagaya to khud dheere dheere aage
+      if(!touching){
+        track.scrollLeft += 0.6; // dheere - isko 1.2 karo ge to tez hoga
+        if(track.scrollLeft + track.clientWidth >= track.scrollWidth - 2){
+          track.scrollLeft = 0; // aakhir pe wapas shuru
+        }
+      }
+    } else {
+      // DESKTOP: Mouse edge wala
+      if(dir !== 0 && !isDown){
+        track.scrollLeft += dir * speed;
+        if(dir === 1 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) track.scrollLeft = 0;
+        if(dir === -1 && track.scrollLeft <= 0) track.scrollLeft = track.scrollWidth;
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // --- SWIPE / DRAG ---
+  track.addEventListener('pointerdown', function(e){
+    isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  track.addEventListener('pointermove', function(e){
+    if(!isDown) return;
+    const dx = e.clientX - startX;
+    if(Math.abs(dx) > 5) moved = true;
+    track.scrollLeft = startScroll - dx;
+  });
+  function endDrag(){
+    isDown = false;
+    lastTouch = Date.now(); // is se auto 2.5 sec rukega, phir khud chalega
+    if(moved) setTimeout(()=> moved = false, 100);
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('touchstart', function(){ lastTouch = Date.now(); }, {passive:true});
+  track.addEventListener('touchend', function(){ lastTouch = Date.now(); }, {passive:true});
+
+  track.addEventListener('click', function(e){
+    if(moved) e.preventDefault();
+  }, true);
+});

@@ -23,7 +23,7 @@
 <!-- ================= NAVBAR ================= -->
 <nav class="navbar navbar-expand-lg sticky-top main-navbar">
   <div class="container nav-container">
-    <a class="navbar-brand logo-brand" href="index.html"><img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img"></a>
+    <a class="navbar-brand logo-brand" href="index.html"><img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img"><span class="px-2 fw-bolder  brand-name">𝘽𝙀𝙇𝙇𝙀𝙑𝙄𝙇𝙇𝙀 𝘿𝙀𝙉𝙏𝘼𝙇</span></a>
     <button class="navbar-toggler nav-btn" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse menu-links" id="menu">
       <ul class="navbar-nav ms-auto nav-list">
@@ -34,8 +34,7 @@
         <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
         <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
-        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="#appointment">Book Appointment</a></li>
-        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Your Appointments</a></li>
+        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Appointments</a></li>
       </ul>
     </div>
   </div>
@@ -71,7 +70,7 @@
     <div class="row g-4">
       <div class="col-lg-7" data-aos="fade-right">
         <div class="card appointment-card"><div class="card-body appointment-body">
-          <h2 class="appointment-title"><i class="fa-solid fa-calendar-check"></i> Book Your Visit</h2>
+          <h2 class="appointment-title"><i class="fa-solid fa-calendar-check"></i> Book Appointment & Visit</h2>
           <p class="appointment-subtitle"id="appointmentMsg">Fill this form, we will call you to confirm your appointment.</p>
           <form id="appointmentForm" class="appointment-form"><div class="row g-3">
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-user"></i> Full Name *</label><input type="text" class="form-control appointment-input" placeholder="Enter your full name" required></div>
@@ -81,7 +80,7 @@
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-calendar-days"></i> Select Date *</label><input type="date" class="form-control appointment-input" required></div>
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-clock"></i> Select Time *</label><select class="form-select appointment-input" required><option value="" selected>Choose Time</option><option>10:00 AM - 11:00 AM</option><option>11:00 AM - 12:00 PM</option><option>04:00 PM - 05:00 PM</option><option>05:00 PM - 06:00 PM</option><option>07:00 PM - 08:00 PM</option></select></div>
             <div class="col-12"><label class="form-label"><i class="fa-solid fa-message"></i> Your Problem / Message</label><textarea class="form-control appointment-input" rows="3" placeholder="Tell us about your problem... e.g. Tooth pain from 2 days"></textarea></div>
-            <div class="col-12"><button type="submit" class="btn btn-primary w-100 appointment-btn"><i class="fa-solid fa-check"></i> Confirm Appointment</button><p class="appointment-note">By booking, you agree to be contacted by our clinic for confirmation.</p></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary w-100 appointment-btn"><i class="fa-solid fa-check"></i> Send Appointment Request</button><p class="appointment-note">By booking, you agree to be contacted by our clinic for confirmation.</p></div>
           </div></form>
         </div></div>
       </div>
@@ -106,21 +105,21 @@
 <section class="pb-5 contact-form-section">
   <div class="container"><div class="row g-4">
     <div class="col-lg-6" data-aos="fade-right"><div class="card contact-card"><div class="card-body contact-body">
-      <h2 class="contact-title">Send Us a Message</h2><p class="contact-subtitle">Fill this form. We will reply to you on WhatsApp.</p>
+      <h2 class="contact-title">Feedback & Inquiry</h2><p class="contact-subtitle">Fill this form. We will reply to you on WhatsApp.</p>
       <form id="contactForm" class="contact-form">
         <div class="mb-3"><label class="form-label">Your Name *</label><input type="text" class="form-control contact-input" placeholder="Enter your name" required></div>
         <div class="mb-3"><label class="form-label">Phone / Email *</label><input type="text" class="form-control contact-input" placeholder="Enter your phone or email" required></div>
         <div class="mb-3"><label class="form-label">Subject</label><select class="form-select contact-input"><option>General Question</option><option>Appointment Inquiry</option><option>Price Inquiry</option><option>Emergency</option><option>Feedback</option></select></div>
         <div class="mb-3"><label class="form-label">Your Message *</label><textarea class="form-control contact-input" rows="4" placeholder="Write your message here..." required></textarea></div>
-        <button type="submit" class="btn btn-primary w-100 contact-btn">Send Message on WhatsApp</button>
+        <button type="submit" class="btn btn-primary w-100 contact-btn">Send on WhatsApp</button>
       </form>
     </div></div></div>
     <div class="col-lg-6" data-aos="fade-left">
       <div class="contact-map-box"><iframe src="https://www.google.com/maps?q=Tariq+Road+Karachi&output=embed" width="100%" height="300" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe></div>
       <div class="contact-side-box"><h3 class="side-title">Emergency? Call Directly</h3><p class="side-text">If you have severe tooth pain, do not wait. Call or WhatsApp us now.</p>
       <a href="tel:02134567890" class="btn btn-primary w-100 side-call-btn">Call Now - 021-34567890</a>
-      <a href="https://wa.me/923152433976?text=Hello%20Belleville%20Dental,%20I%20have%20a%20question" target="_blank" class="btn btn-success w-100 whatsapp-btn">Chat on WhatsApp</a>
-      <a href="#appointment" class="btn btn-outline-primary w-100 side-appoint-btn">Book Appointment</a></div>
+      <a href="https://wa.me/923152433976?text=Hello%20Belleville%20Dental,%20I%20have%20a%20question" target="_blank" class="btn btn-success w-100 whatsapp-btn">03152433976 (WhatsApp)</a>
+      </div>
     </div>
   </div></div>
 </section>
@@ -130,8 +129,8 @@
   <div class="container">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3" data-aos="fade-up">
       <div>
-        <h2 class="booked-heading"><i class="fa-solid fa-calendar-check"></i> My Booked Appointments</h2>
-        <p class="booked-sub">All confirm & booked appointments.</p>
+        <h2 class="booked-heading"><i class="fa-solid fa-calendar-check"></i> Your Appointments Request</h2>
+        <p class="booked-sub">All requests & booked appointments.</p>
       </div>
       <button type="button" class="btn btn-outline-danger btn-sm" id="clearAllAppointments"><i class="fa-solid fa-trash"></i> Clear All</button>
     </div>
