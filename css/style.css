@@ -1,4 +1,13 @@
-/* ============ POORI WEBSITE KA THEME ============ */
+/* ================================================================== */
+/*  BELLEVILLE DENTAL - style.css                                     */
+/*  SEQUENCE: 00 Global > 01 Common > 02 Index > 03 About >          */
+/*  04 Professional > 05 Patient > 06 Research > 07 Products >       */
+/*  08 Contact > 09 Sitemap                                          */
+/* ================================================================== */
+
+/* ================================================================== */
+/*  00 - POORI WEBSITE KA THEME - VARIABLES + GLOBAL                  */
+/* ================================================================== */
 :root{
   --primary: #0A4D8C;
   --secondary: #00B4D8;
@@ -13,6 +22,13 @@
 }
 *{ font-family: var(--main-font); }
 body{ background: var(--white); color: var(--black); overflow-x: hidden; }
+body{ padding-bottom: 38px; }
+
+/* ================================================================== */
+/*  01 - COMMON - SAB PAGES ME HAI                                    */
+/*  Top Bar + Navbar + Line Animation + Page Hero + Counter + Footer  */
+/*  + Ticker                                                           */
+/* ================================================================== */
 
 /* ============ TOP BAR - Visitor Count ============ */
 .top-bar{ background: var(--primary); color: var(--white); font-size: 13px; padding: 6px 0; }
@@ -35,33 +51,39 @@ body{ background: var(--white); color: var(--black); overflow-x: hidden; }
 .line:nth-child(2) .line-inner{ animation-delay: 0.5s; }
 @keyframes lineUp{ to{ transform: translateY(0); opacity: 1; } }
 
-/* ============ HERO ============ */
-.hero-section{ position: relative; width: 100%; height: 100vh; min-height: 620px; max-height: 820px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
-.hero-video{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 1; }
-.hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(3,31,61,0.82), rgba(3,31,61,0.55)); z-index: 2; }
-.hero-content{ position: relative; z-index: 3; padding: 0 20px; max-width: 800px; margin: 0 auto; }
-.hero-small-text{ letter-spacing: 3px; color: var(--secondary); font-weight: 700; }
-.hero-title{ font-size: 55px; font-weight: 800; }
-.hero-title span{ color: var(--secondary); }
-.hero-info{ max-width: 600px; margin: 15px auto 25px; font-size: 18px; }
-.hero-btn1{ background: var(--secondary) !important; border: none !important; padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
-.hero-btn2{ padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+/* ============ PAGE HERO - COMMON - About / Professional / Patient / Research / Products / Contact / Sitemap ============ */
+.page-hero{ position: relative; height: 40vh; min-height: 280px; background-size: cover; background-position: center; color: var(--white); }
+.page-hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,77,140,0.75); }
+.page-hero-content{ position: relative; z-index: 2; }
+.page-hero-title{ font-size: 48px; font-weight: 800; }
+.page-hero-info{ max-width: 550px; margin: 10px auto; font-size: 17px; }
+.page-hero-breadcrumb a{ color: var(--secondary); text-decoration: none; font-weight: 600; }
 
-/* ============ COUNTER ============ */
+/* ============ COUNTER - COMMON - Index / Patient / Professional ============ */
 .counter-section{ background: var(--white); }
 .counter-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px 10px; }
 .counter-box h2{ color: var(--primary); font-weight: 800; font-size: 36px; margin: 0; }
 .counter-box p{ color: var(--grey); font-weight: 600; margin: 5px 0 0; }
 
-/* ============ 6 CARDS ============ */
-.quick-section{ background: var(--light-bg); }
-.quick-heading h2{ color: var(--primary); font-weight: 800; }
-.quick-card{ display: block; height: 220px; background-size: cover; background-position: center; border-radius: var(--card-radius); position: relative; overflow: hidden; text-decoration: none; transition: 0.3s; }
-.quick-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
-.card-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)); }
-.card-text{ position: absolute; bottom: 20px; left: 20px; color: var(--white); z-index: 2; }
-.card-text h3{ font-weight: 800; margin: 0; }
-.card-text p{ margin: 0; opacity: 0.9; }
+/* ============ WHY SECTION - COMMON - Professional / Patient ============ */
+.why-section{ background: var(--white); }
+.why-img{ border-radius: var(--card-radius); }
+.why-title{ color: var(--primary); font-weight: 800; margin-bottom: 20px; }
+.why-list{ list-style: none; padding: 0; }
+.why-list li{ font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.why-btn{ background: var(--secondary) !important; border: none !important; border-radius: 30px; padding: 10px 30px !important; font-weight: 700; margin-top: 10px; }
+
+/* ============ SERVICES SECTION - COMMON - Professional / Patient ============ */
+.services-section{ background: var(--light-bg); }
+.services-heading h2{ color: var(--primary); font-weight: 800; }
+.service-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.service-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.service-img{ height: 200px; object-fit: cover; }
+.service-title{ color: var(--primary); font-weight: 800; font-size: 22px; }
+.service-text{ color: var(--grey); font-size: 15px; }
+.service-price{ font-weight: 600; }
+.service-price span{ color: var(--secondary); font-size: 20px; font-weight: 800; }
+.service-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 25px !important; font-weight: 600; }
 
 /* ============ FOOTER ============ */
 .main-footer{ background: var(--primary); color: var(--white); }
@@ -75,23 +97,78 @@ body{ background: var(--white); color: var(--black); overflow-x: hidden; }
 .ticker-bar{ background: #031f3d; color: #fff; overflow: hidden; padding: 8px 0; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 999; font-size: 14px; font-weight: 600; }
 .ticker-text{ display: inline-block; white-space: nowrap; animation: tickerMove 25s linear infinite; padding-left: 100%; }
 @keyframes tickerMove{ from{ transform: translateX(0); } to{ transform: translateX(-100%); } }
-body{ padding-bottom: 38px; }
 
+/* ================================================================== */
+/*  02 - INDEX.HTML - TOP SE BOTTOM TAK                              */
+/*  Hero Video > Counter > 6 Cards > Owner / Meet Doctor              */
+/* ================================================================== */
+
+/* ============ HERO ============ */
+.hero-section{ position: relative; width: 100%; height: 100vh; min-height: 620px; max-height: 820px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+.hero-video{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 1; }
+.hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(3,31,61,0.82), rgba(3,31,61,0.55)); z-index: 2; }
+.hero-content{ position: relative; z-index: 3; padding: 0 20px; max-width: 800px; margin: 0 auto; }
+.hero-small-text{ letter-spacing: 3px; color: var(--secondary); font-weight: 700; }
+.hero-title{ font-size: 55px; font-weight: 800; }
+.hero-title span{ color: var(--secondary); }
+.hero-info{ max-width: 600px; margin: 15px auto 25px; font-size: 18px; }
+.hero-btn1{ background: var(--secondary) !important; border: none !important; padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+.hero-btn2{ padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+
+/* ============ 6 CARDS ============ */
+.quick-section{ background: var(--light-bg); }
+.quick-heading h2{ color: var(--primary); font-weight: 800; }
+.quick-card{ display: block; height: 220px; background-size: cover; background-position: center; border-radius: var(--card-radius); position: relative; overflow: hidden; text-decoration: none; transition: 0.3s; }
+.quick-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+.card-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)); }
+.card-text{ position: absolute; bottom: 20px; left: 20px; color: var(--white); z-index: 2; }
+.card-text h3{ font-weight: 800; margin: 0; }
+.card-text p{ margin: 0; opacity: 0.9; }
+
+/* ============ OWNER / MEET DOCTOR - HOME PAGE ============ */
+.owner-section{ background: var(--white); overflow: hidden; }
+.owner-img-wrap{ position: relative; }
+.owner-img-box{ border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 15px 35px rgba(10,77,140,0.18); background: var(--light-bg); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; }
+.owner-img-box img{ width: 100%; height: 100%; object-fit: cover; }
+.owner-badge{ position: absolute; bottom: 20px; left: -10px; background: var(--primary); color: var(--white); border-radius: 12px; padding: 14px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.owner-badge h3{ margin: 0; font-weight: 800; font-size: 28px; line-height: 1; }
+.owner-badge p{ margin: 2px 0 0; font-size: 13px; font-weight: 600; opacity: 0.9; }
+.owner-badge-2{ position: absolute; top: 20px; right: -10px; background: var(--white); color: var(--primary); border-radius: 30px; padding: 8px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.owner-label{ color: var(--secondary); font-weight: 800; letter-spacing: 3px; font-size: 13px; }
+.owner-title{ color: var(--primary); font-weight: 800; font-size: 38px; line-height: 1.2; }
+.owner-title span{ color: var(--secondary); }
+.owner-role{ color: var(--grey); font-weight: 600; font-size: 17px; }
+.owner-text{ color: var(--grey); font-size: 16px; line-height: 1.7; }
+.owner-list{ list-style: none; padding: 0; margin: 20px 0; }
+.owner-list li{ font-weight: 600; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+.owner-list li i{ color: var(--secondary); background: var(--light-bg); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.owner-mini-stats{ display: flex; gap: 12px; flex-wrap: wrap; }
+.owner-mini-card{ background: var(--light-bg); border-radius: 12px; padding: 12px 16px; flex: 1; min-width: 120px; text-align: center; }
+.owner-mini-card h4{ color: var(--primary); font-weight: 800; margin: 0; }
+.owner-mini-card p{ color: var(--grey); font-size: 13px; font-weight: 600; margin: 0; }
+.owner-btn1{ background: var(--primary) !important; border: none !important; border-radius: 30px !important; padding: 11px 26px !important; font-weight: 700; }
+.owner-btn2{ border-radius: 30px !important; padding: 11px 26px !important; font-weight: 700; border: 2px solid var(--primary) !important; color: var(--primary) !important; }
+
+/* ----- INDEX - Mobile ----- */
 @media (max-width: 768px){
   .hero-title{ font-size: 36px; }
   .hero-section{ height: 70vh; }
   .logo-img{ width: 45px; height: 45px; }
   .top-bar{ font-size: 11px; }
 }
+@media (max-width: 768px){
+  .owner-title{ font-size: 30px; }
+  .owner-badge{ left: 10px; }
+  .owner-badge-2{ right: 10px; }
+  .owner-img-box{ aspect-ratio: 1/1; }
+}
 
-/* ============ ABOUT PAGE CSS - Naya ============ */
-.page-hero{ position: relative; height: 40vh; min-height: 280px; background-size: cover; background-position: center; color: var(--white); }
+/* ================================================================== */
+/*  03 - ABOUT.HTML - TOP SE BOTTOM TAK                              */
+/*  About Hero > About Info > Why Us > Doctors > Gallery > Mission >  */
+/*  CTA                                                                */
+/* ================================================================== */
 .about-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
-.page-hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,77,140,0.75); }
-.page-hero-content{ position: relative; z-index: 2; }
-.page-hero-title{ font-size: 48px; font-weight: 800; }
-.page-hero-info{ max-width: 550px; margin: 10px auto; font-size: 17px; }
-.page-hero-breadcrumb a{ color: var(--secondary); text-decoration: none; font-weight: 600; }
 
 .about-img{ border-radius: var(--card-radius); }
 .about-title{ color: var(--primary); font-weight: 800; }
@@ -110,7 +187,7 @@ body{ padding-bottom: 38px; }
 .about-why-card-title{ color: var(--primary); font-weight: 800; }
 .about-why-card-text{ color: var(--grey); font-size: 15px; }
 
-/* Doctors - Pehle doctors.html tha */
+/* Doctors Section*/
 .doctors-section{ background: var(--white); }
 .doctors-heading{ color: var(--primary); font-weight: 800; }
 .doctors-subtitle{ color: var(--grey); }
@@ -123,7 +200,7 @@ body{ padding-bottom: 38px; }
 .doctors-tags span{ background: var(--light-bg); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 30px; display: inline-block; margin: 2px; }
 .doctors-btn{ border-radius: 30px !important; padding: 9px 18px !important; font-weight: 600; font-size: 14px; }
 
-/* Gallery - Pehle gallery.html tha */
+/* Smile Gallery*/
 .gallery-section{ background: var(--light-bg); }
 .gallery-heading{ color: var(--primary); font-weight: 800; }
 .gallery-subtitle{ color: var(--grey); }
@@ -144,26 +221,15 @@ body{ padding-bottom: 38px; }
 .about-cta-box{ background: var(--primary); color: var(--white); border-radius: var(--card-radius); padding: 40px 20px; }
 .about-cta-title{ font-weight: 800; }
 .about-cta-btn{ border-radius: 30px !important; padding: 10px 25px !important; font-weight: 700; margin: 5px; }
+
+/* ----- ABOUT - Mobile ----- */
 @media (max-width: 768px){ .page-hero-title{ font-size: 34px; } .about-btn{ width: 100%; margin-right: 0; } }
 
-/* ============ PROFESSIONAL PAGE CSS ============ */
+/* ================================================================== */
+/*  04 - PROFESSIONAL.HTML - TOP SE BOTTOM TAK                       */
+/*  Tabs > Courses Cards > Help Documents > Faculty > Student          */
+/* ================================================================== */
 .professional-hero{ background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200'); }
-.services-section{ background: var(--light-bg); }
-.services-heading h2{ color: var(--primary); font-weight: 800; }
-.service-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
-.service-card:hover{ transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
-.service-img{ height: 200px; object-fit: cover; }
-.service-title{ color: var(--primary); font-weight: 800; font-size: 22px; }
-.service-text{ color: var(--grey); font-size: 15px; }
-.service-price{ font-weight: 600; }
-.service-price span{ color: var(--secondary); font-size: 20px; font-weight: 800; }
-.service-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 25px !important; font-weight: 600; }
-.why-section{ background: var(--white); }
-.why-img{ border-radius: var(--card-radius); }
-.why-title{ color: var(--primary); font-weight: 800; margin-bottom: 20px; }
-.why-list{ list-style: none; padding: 0; }
-.why-list li{ font-size: 17px; font-weight: 600; margin-bottom: 12px; }
-.why-btn{ background: var(--secondary) !important; border: none !important; border-radius: 30px; padding: 10px 30px !important; font-weight: 700; margin-top: 10px; }
 
 /* Tabs - Professional */
 .prof-tabs-section{ background: var(--white); }
@@ -175,46 +241,21 @@ body{ padding-bottom: 38px; }
 .help-card:hover{ transform: translateY(-5px); }
 .help-icon{ font-size: 40px; color: var(--primary); margin-bottom: 12px; }
 
-/* ============ PATIENT PAGE CSS ============ */
-.patient-hero{ background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200'); }
+/* ================================================================== */
+/*  05 - PATIENT.HTML - TOP SE BOTTOM TAK                            */
+/*  Filter > Disease Cards > Daily Care > FAQ                         */
+/* ================================================================== */
+.patient-hero{ background-image: url(/images/patient-education-hero.jpeg); }
 .patient-filter-section{ background: var(--white); }
 .faq-section{ background: var(--white); }
 .faq-section .accordion-button{ font-weight: 700; color: var(--primary); }
 .faq-section .accordion-button:not(.collapsed){ background: var(--light-bg); color: var(--primary); }
 
-/* ============ CONTACT PAGE CSS - Merged Appointment + Contact ============ */
-.contact-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
-.contact-info-section{ background: var(--white); }
-.contact-info-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
-.contact-info-card:hover{ transform: translateY(-5px); }
-.contact-icon{ width: 60px; height: 60px; background: var(--light-bg); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
-.contact-info-title{ color: var(--primary); font-weight: 800; }
-.contact-info-text{ color: var(--grey); }
-
-.appointment-section{ background: var(--light-bg); }
-.appointment-card, .contact-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
-.appointment-title, .contact-title{ color: var(--primary); font-weight: 800; }
-.appointment-subtitle, .contact-subtitle{ color: var(--grey); }
-.appointment-input, .contact-input{ border-radius: 10px !important; padding: 10px 14px !important; }
-.appointment-btn, .contact-btn{ border-radius: 30px !important; padding: 12px !important; font-weight: 700; }
-.appointment-note{ font-size: 13px; color: var(--grey); text-align: center; margin-top: 10px; }
-.appointment-info-card{ background: var(--primary); color: var(--white); border-radius: var(--card-radius); padding: 25px; height: 100%; }
-.info-title{ font-weight: 800; }
-.info-list{ list-style: none; padding: 0; }
-.info-list li{ margin-bottom: 10px; font-weight: 600; }
-.info-text{ margin-bottom: 8px; }
-.info-text a{ color: var(--white); text-decoration: none; }
-.whatsapp-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
-
-.contact-form-section{ background: var(--white); }
-.contact-map-box{ margin-bottom: 20px; }
-.contact-side-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px; }
-.side-title{ color: var(--primary); font-weight: 800; }
-.side-text{ color: var(--grey); }
-.side-call-btn, .side-appoint-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
-
-/* ============ RESEARCH PAGE CSS ============ */
-.research-hero{ background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200'); }
+/* ================================================================== */
+/*  06 - RESEARCH.HTML - TOP SE BOTTOM TAK                           */
+/*  Featured > Filter > Cards > Join Research                         */
+/* ================================================================== */
+.research-hero{ background-image: url(/images/research-hero.jpeg); }
 .research-featured-img{ border-radius: var(--card-radius); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
 .research-badge{ font-size: 12px; padding: 8px 12px; border-radius: 20px; }
 .research-featured-title{ color: var(--primary); font-weight: 800; margin: 15px 0; }
@@ -240,8 +281,11 @@ body{ padding-bottom: 38px; }
 .research-input{ border-radius: 10px !important; padding: 10px 14px !important; }
 .join-btn{ border-radius: 30px !important; padding: 11px !important; font-weight: 700; }
 
-/* ============ PRODUCTS PAGE CSS ============ */
-.products-hero{ background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200'); }
+/* ================================================================== */
+/*  07 - PRODUCTS.HTML - TOP SE BOTTOM TAK                           */
+/*  Offer Bar > Filter > Product Cards > Why Products > Cart Drawer   */
+/* ================================================================== */
+.products-hero{ background-image: url(/images/product-hero.jpeg); }
 .products-offer-bar{ background: var(--primary); color: var(--white); font-weight: 600; }
 .products-filter-section{ background: var(--light-bg); }
 .product-filter-btn{ border-radius: 30px !important; padding: 8px 18px !important; margin: 5px; font-weight: 600; }
@@ -262,38 +306,6 @@ body{ padding-bottom: 38px; }
 .why-product-box i{ font-size: 30px; color: var(--primary); margin-bottom: 10px; }
 .why-product-box h5{ font-weight: 800; color: var(--primary); }
 .cart-btn{ border-radius: 30px !important; font-weight: 700; }
-
-/* ============ SITEMAP PAGE CSS ============ */
-.sitemap-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
-.sitemap-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
-.sitemap-card h4{ color: var(--primary); font-weight: 800; margin-bottom: 15px; }
-.sitemap-list{ list-style: none; padding: 0; }
-.sitemap-list li{ margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
-.sitemap-list li:last-child{ border-bottom: none; }
-.sitemap-list a{ color: var(--dark); text-decoration: none; font-weight: 600; }
-.sitemap-list a:hover{ color: var(--primary); }
-.sitemap-help-card{ background: var(--light-bg); }
-.sitemap-btn{ border-radius: 30px !important; font-weight: 700; margin: 5px 5px 5px 0; }
-
-/* ===== My Booked Appointments ===== */
-.booked-section{ background:#f2f7ff; }
-.booked-heading{ font-weight:800; color:#0b3d91; font-size:28px; margin:0; }
-.booked-sub{ color:#5a6b84; margin:4px 0 0; }
-.booked-empty{ color:#5a6b84; background:#fff; padding:18px; border-radius:12px; border:1px dashed #b9cdf0; }
-.booked-card{ background:#fff; border-radius:16px; padding:20px; height:100%; box-shadow:0 8px 24px rgba(11,61,145,.08); border:1px solid #e2ebfb; position:relative; }
-.booked-card h4{ font-size:19px; font-weight:800; color:#0b3d91; margin:0 0 4px; }
-.booked-phone{ color:#5a6b84; font-size:14px; margin:0 0 12px; }
-.booked-row{ display:flex; gap:8px; font-size:14px; color:#24344d; margin-bottom:7px; }
-.booked-row i{ color:#0b74e8; width:18px; margin-top:3px; }
-.booked-row b{ min-width:62px; }
-.booked-badge{ display:inline-block; background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
-.booked-delete{ position:absolute; top:14px; right:14px; border:none; background:#ffebee; color:#d32f2f; width:34px; height:34px; border-radius:50%; }
-.booked-delete:hover{ background:#d32f2f; color:#fff; }
-
-/* ===== Clear All Confirm Box - Inline ===== */
-.clear-confirm-box{ background:#fff3cd; border:1px solid #ffca2a; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
-.clear-confirm-box p{ margin:0; font-weight:600; color:#664d03; font-size:15px; }
-.clear-confirm-box p i{ color:#d39e00; }
 
 /* ============================================================ */
 /* ============ NEW MODERN CART DRAWER - START ============ */
@@ -343,6 +355,77 @@ body{ padding-bottom: 38px; }
 @media (max-width: 480px){ .cart-drawer{ width: 100% !important; } }
 /* ============ NEW MODERN CART DRAWER - END ============ */
 
+/* ================================================================== */
+/*  08 - CONTACT.HTML - TOP SE BOTTOM TAK                            */
+/*  Contact Info > Appointment Form > Contact Form > Booked Appointments */
+/* ================================================================== */
+.contact-hero{ background-image: url(/images/contact-hero.jpeg); }
+.contact-info-section{ background: var(--white); }
+.contact-info-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+.contact-info-card:hover{ transform: translateY(-5px); }
+.contact-icon{ width: 60px; height: 60px; background: var(--light-bg); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
+.contact-info-title{ color: var(--primary); font-weight: 800; }
+.contact-info-text{ color: var(--grey); }
+
+.appointment-section{ background: var(--light-bg); }
+.appointment-card, .contact-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+.appointment-title, .contact-title{ color: var(--primary); font-weight: 800; }
+.appointment-subtitle, .contact-subtitle{ color: var(--grey); }
+.appointment-input, .contact-input{ border-radius: 10px !important; padding: 10px 14px !important; }
+.appointment-btn, .contact-btn{ border-radius: 30px !important; padding: 12px !important; font-weight: 700; }
+.appointment-note{ font-size: 13px; color: var(--grey); text-align: center; margin-top: 10px; }
+.appointment-info-card{ background: var(--primary); color: var(--white); border-radius: var(--card-radius); padding: 25px; height: 100%; }
+.info-title{ font-weight: 800; }
+.info-list{ list-style: none; padding: 0; }
+.info-list li{ margin-bottom: 10px; font-weight: 600; }
+.info-text{ margin-bottom: 8px; }
+.info-text a{ color: var(--white); text-decoration: none; }
+.whatsapp-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
+
+.contact-form-section{ background: var(--white); }
+.contact-map-box{ margin-bottom: 20px; }
+.contact-side-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px; }
+.side-title{ color: var(--primary); font-weight: 800; }
+.side-text{ color: var(--grey); }
+.side-call-btn, .side-appoint-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
+
+/* ===== My Booked Appointments ===== */
+.booked-section{ background:#f2f7ff; }
+.booked-heading{ font-weight:800; color:#0b3d91; font-size:28px; margin:0; }
+.booked-sub{ color:#5a6b84; margin:4px 0 0; }
+.booked-empty{ color:#5a6b84; background:#fff; padding:18px; border-radius:12px; border:1px dashed #b9cdf0; }
+.booked-card{ background:#fff; border-radius:16px; padding:20px; height:100%; box-shadow:0 8px 24px rgba(11,61,145,.08); border:1px solid #e2ebfb; position:relative; }
+.booked-card h4{ font-size:19px; font-weight:800; color:#0b3d91; margin:0 0 4px; }
+.booked-phone{ color:#5a6b84; font-size:14px; margin:0 0 12px; }
+.booked-row{ display:flex; gap:8px; font-size:14px; color:#24344d; margin-bottom:7px; }
+.booked-row i{ color:#0b74e8; width:18px; margin-top:3px; }
+.booked-row b{ min-width:62px; }
+.booked-badge{ display:inline-block; background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
+.booked-delete{ position:absolute; top:14px; right:14px; border:none; background:#ffebee; color:#d32f2f; width:34px; height:34px; border-radius:50%; }
+.booked-delete:hover{ background:#d32f2f; color:#fff; }
+
+/* ===== Clear All Confirm Box - Inline ===== */
+.clear-confirm-box{ background:#fff3cd; border:1px solid #ffca2a; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+.clear-confirm-box p{ margin:0; font-weight:600; color:#664d03; font-size:15px; }
+.clear-confirm-box p i{ color:#d39e00; }
+
+/* ================================================================== */
+/*  09 - SITEMAP.HTML                                                 */
+/* ================================================================== */
+.sitemap-hero{ background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200'); }
+.sitemap-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
+.sitemap-card h4{ color: var(--primary); font-weight: 800; margin-bottom: 15px; }
+.sitemap-list{ list-style: none; padding: 0; }
+.sitemap-list li{ margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
+.sitemap-list li:last-child{ border-bottom: none; }
+.sitemap-list a{ color: var(--dark); text-decoration: none; font-weight: 600; }
+.sitemap-list a:hover{ color: var(--primary); }
+.sitemap-help-card{ background: var(--light-bg); }
+.sitemap-btn{ border-radius: 30px !important; font-weight: 700; margin: 5px 5px 5px 0; }
+
+/* ================================================================== */
+/*  10 - FINAL MOBILE FIX - ALL PAGES - SAB SE LAST ME RAKHNA        */
+/* ================================================================== */
 /* ===== MOBILE - FINAL FIX - All Pages ===== */
 @media (max-width: 768px){
   /* Home Page - Video Hero */
@@ -354,4 +437,26 @@ body{ padding-bottom: 38px; }
   /* Baaki Pages - Page Hero */
   .page-hero{ height: auto !important; min-height: 300px !important; padding: 80px 0 50px !important; background-size: cover !important; background-position: center center !important; }
   .page-hero-title{ font-size: 30px !important; line-height: 1.3 !important; }
+}
+
+/* ===== MOBILE NAVBAR BUTTONS GAP FIX ===== */
+@media (max-width: 991px) {
+  .nav-list {
+    gap: 0 !important;
+  }
+  .nav-list .nav-item {
+    margin-bottom: 8px !important;
+    width: 100%;
+  }
+  .nav-list .nav-item .book-btn {
+    display: block !important;
+    width: 100% !important;
+    text-align: center;
+    margin: 0 !important;
+    margin-bottom: 8px !important;
+    padding: 10px 15px !important;
+  }
+  .nav-list .nav-item:last-child .book-btn {
+    margin-bottom: 0 !important;
+  }
 }

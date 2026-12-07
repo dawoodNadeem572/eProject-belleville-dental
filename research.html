@@ -12,7 +12,14 @@
 </head>
 <body>
 
-<!-- ================= TOP BAR ================= -->
+<!-- ================================================================== -->
+<!--  RESEARCH.HTML - SEQUENCE                                          -->
+<!--  01 Top Bar > 02 Navbar > 03 Page Hero > 04 Featured Research >    -->
+<!--  05 Filter > 06 Research List (6 Cards) > 07 Join Research >       -->
+<!--  08 Counter > 09 Footer > 10 Research Modal > 11 Ticker            -->
+<!-- ================================================================== -->
+
+<!-- ================= 01 - TOP BAR ================= -->
 <div class="top-bar">
   <div class="container d-flex justify-content-between align-items-center top-bar-container">
     <span><i class="fa-solid fa-calendar-day"></i> <span id="topDate">--</span> | <i class="fa-solid fa-clock"></i> <span id="topTime">--</span></span>
@@ -20,7 +27,7 @@
   </div>
 </div>
 
-<!-- ================= NAVBAR ================= -->
+<!-- ================= 02 - NAVBAR ================= -->
 <nav class="navbar navbar-expand-lg sticky-top main-navbar">
   <div class="container nav-container">
     <a class="navbar-brand logo-brand" href="index.html"><img src="images/favicon.jfif" alt="Belleville Dental Logo" class="logo-img"></a>
@@ -35,13 +42,13 @@
         <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#appointment">Book Appointment</a></li>
-        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Your Appointment</a></li>
+        <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Your Appointments</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- ================= PAGE HERO ================= -->
+<!-- ================= 03 - PAGE HERO ================= -->
 <section class="d-flex align-items-center justify-content-center text-center page-hero research-hero">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
@@ -54,77 +61,220 @@
   </div>
 </section>
 
-<!-- ================= FEATURED RESEARCH ================= -->
-<section class="py-5 research-featured-section"><div class="container"><div class="row g-4 align-items-center">
-  <div class="col-lg-6" data-aos="fade-right"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800" alt="Dental Research" class="img-fluid research-featured-img"></div>
-  <div class="col-lg-6" data-aos="fade-left">
-    <span class="badge bg-primary research-badge">FEATURED RESEARCH - 2026</span>
-    <h2 class="research-featured-title">Painless Root Canal: New Technique, 90% Less Pain</h2>
-    <p class="research-featured-text">Our doctors tested a new painless anaesthesia technique on 120 patients in Karachi. Result: 90% patients said they felt almost no pain during Root Canal. Treatment time also reduced from 60 minutes to 35 minutes.</p>
-    <ul class="research-featured-list"><li><i class="fa-solid fa-circle-check"></i> <b>120 Patients</b> - Tested in 2025 - 2026</li><li><i class="fa-solid fa-circle-check"></i> <b>90% Less Pain</b> - Patient Feedback</li><li><i class="fa-solid fa-circle-check"></i> <b>35 Minutes</b> - Average Treatment Time</li></ul>
-    <a href="#research-list" class="btn btn-primary research-btn">Read All Research</a>
-    <a href="#join-research" class="btn btn-outline-primary research-btn">Join As Volunteer</a>
+<!-- ================= 04 - FEATURED RESEARCH ================= -->
+<section class="py-5 research-featured-section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="images/research-img.jpeg" alt="Dental Research" class="img-fluid research-featured-img">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <span class="badge bg-primary research-badge">FEATURED RESEARCH - 2026</span>
+        <h2 class="research-featured-title">Painless Root Canal: New Technique, 90% Less Pain</h2>
+        <p class="research-featured-text">At Belleville Dental, our story started with one simple goal - to give every patient a healthy and beautiful smile, without pain and without fear. This research is a part of that same goal.</p>
+        <p class="research-featured-text">Many patients in Karachi avoid Root Canal because they think it will be very painful. To solve this fear, our team tested a new painless anaesthesia technique at our clinic on Main Tariq Road, Karachi. In this study, we treated 120 patients with the new technique and asked them about their pain, comfort, and treatment time.</p>
+        <p class="research-featured-text">The result was very clear. 90% patients said they felt almost no pain during the Root Canal. Treatment time also reduced from 60 minutes to 35 minutes. Patients said they felt relaxed, they understood every step in simple words, and they would come again without fear. That is what we call care like family.</p>
+        <div style="background: var(--light-bg); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 8px; margin: 15px 0; font-size: 14px; line-height: 1.6;">
+          <b>Research Reference:</b><br>
+          Belleville Dental Clinical Study, 2025 - 2026 | Study No: BVD-RCT-2026-01<br>
+          Conducted at: Belleville Dental, Main Tariq Road, Karachi<br>
+          Lead Doctor: Dr. Dawood, Founder - Belleville Dental | Total Patients: 120<br>
+          Reference: Internal Clinical Record, Belleville Dental Research Department, Karachi
+        </div>
+        <ul class="research-featured-list">
+          <li><i class="fa-solid fa-circle-check"></i> <b>120 Patients</b> - Tested in 2025 - 2026</li>
+          <li><i class="fa-solid fa-circle-check"></i> <b>90% Less Pain</b> - Patient Feedback</li>
+          <li><i class="fa-solid fa-circle-check"></i> <b>35 Minutes</b> - Average Treatment Time</li>
+        </ul>
+        <a href="#research-list" class="btn btn-primary research-btn">Read All Research</a>
+        <a href="#join-research" class="btn btn-outline-primary research-btn">Join As Volunteer</a>
+      </div>
+    </div>
   </div>
-</div></div></section>
+</section>
 
-<!-- ================= RESEARCH FILTER ================= -->
-<section class="py-4 research-filter-section"><div class="container text-center" data-aos="fade-up">
-  <h3 class="mb-3">Filter By Topic</h3>
-  <button class="btn btn-primary research-filter-btn active" data-filter="all">All</button>
-  <button class="btn btn-outline-primary research-filter-btn" data-filter="implant">Implant</button>
-  <button class="btn btn-outline-primary research-filter-btn" data-filter="braces">Braces</button>
-  <button class="btn btn-outline-primary research-filter-btn" data-filter="kids">Kids Dentistry</button>
-  <button class="btn btn-outline-primary research-filter-btn" data-filter="whitening">Whitening</button>
-</div></section>
+<!-- ================= 05 - RESEARCH FILTER ================= -->
+<section class="py-4 research-filter-section">
+  <div class="container text-center" data-aos="fade-up">
+    <h3 class="mb-3">Filter By Topic</h3>
+    <button class="btn btn-primary research-filter-btn active" data-filter="all">All</button>
+    <button class="btn btn-outline-primary research-filter-btn" data-filter="implant">Implant</button>
+    <button class="btn btn-outline-primary research-filter-btn" data-filter="braces">Braces</button>
+    <button class="btn btn-outline-primary research-filter-btn" data-filter="kids">Kids Dentistry</button>
+    <button class="btn btn-outline-primary research-filter-btn" data-filter="whitening">Whitening</button>
+  </div>
+</section>
 
-<!-- ================= RESEARCH LIST ================= -->
-<section class="pb-5 research-list-section" id="research-list"><div class="container"><div class="row g-4" id="researchGrid">
+<!-- ================= 06 - RESEARCH LIST - 6 CARDS - MODIFIED ================= -->
+<!-- NOTE: Sirf isi section ko modify kiya hai. Baaki pura page same hai. -->
+<!-- IMAGE GUIDE: Tum baad me yahan apni research wali images laga dena, link wahi rahega -->
+<section class="pb-5 research-list-section" id="research-list">
+  <div class="container">
+    <div class="row g-4" id="researchGrid">
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="implant" data-aos="fade-up"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600" class="card-img-top research-card-img" alt="Dental Implant Research"><div class="card-body"><span class="badge bg-success">IMPLANT</span><span class="research-date">Jan 2026</span><h4 class="research-card-title">Dental Implant Success Rate in Karachi - 98% in 2 Years</h4><p class="research-card-text">We studied 85 implant cases. 98% implants are still perfect after 2 years. Good cleaning is the main reason for success.</p><p><b>Author:</b> Dr. Ayesha Khan | <b>Patients:</b> 85</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Dental Implant Success Rate" data-text="We studied 85 implant cases in Karachi. 98% implants are still perfect after 2 years. Patients who brush twice and use mouthwash had best results. Smoking is the biggest reason for implant failure.">Read Full Study</button></div></div></div>
+      <!-- CARD 1 - IMPLANT -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="implant" data-aos="fade-up">
+        <div class="card h-100 research-card">
+          <img src="images/implant.jpeg?w=600" class="card-img-top research-card-img" alt="Dental Implant Research">
+          <div class="card-body">
+            <span class="badge bg-success">IMPLANT</span><span class="research-date">Jan 2026</span>
+            <h4 class="research-card-title">Dental Implant Research - How We Achieved 98% Long-Term Success</h4>
+            <p class="research-card-text">This is our own Belleville Dental research on dental implants. We studied our clinic cases, latest dental books and teaching methods to find why some implants fail and some last for years. In this study we checked bone health, cleaning habits and after-care. The result shows proper planning and teaching gives best results. If you are a student or doctor, you can also get this complete research from us with books reference and teaching notes.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 98%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Dental Implant Research - 98% Success" data-text="This is Belleville Dental's own research on dental implants. We combined our clinic cases with latest books and teaching material. We found that proper bone check, clean technique and patient teaching are the main reasons for 98% success. Smoking and poor cleaning are the biggest reasons for failure. This full research with books reference and teaching notes is available from Belleville Dental. Contact us on WhatsApp to get it.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="braces" data-aos="fade-up" data-aos-delay="100"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600" class="card-img-top research-card-img" alt="Braces Research"><div class="card-body"><span class="badge bg-warning text-dark">BRACES</span><span class="research-date">Dec 2025</span><h4 class="research-card-title">Clear Aligners vs Metal Braces - Which Is Faster?</h4><p class="research-card-text">Study on 60 teenagers. Clear Aligners finished treatment 4 months faster on average, and patients were more happy.</p><p><b>Author:</b> Dr. Ahmed Raza | <b>Patients:</b> 60</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Clear Aligners vs Metal Braces" data-text="Study on 60 teenagers in Karachi. Clear Aligners finished in 14 months average, Metal Braces in 18 months. Aligners are easy to clean, so less cavities during treatment.">Read Full Study</button></div></div></div>
+      <!-- CARD 2 - BRACES -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="braces" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 research-card">
+          <img src="images/braces.jpeg?w=600" class="card-img-top research-card-img" alt="Braces Research">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark">BRACES</span><span class="research-date">Dec 2025</span>
+            <h4 class="research-card-title">Braces & Clear Aligners Research - Faster, Cleaner & More Comfortable Treatment</h4>
+            <p class="research-card-text">In this research we compared metal braces and clear aligners on our own patients at Belleville Dental. We used our clinical experience plus standard dental books and teaching lectures to understand which method is better for teenagers and adults. Clear aligners were faster, easy to clean and more comfortable. This complete study with teaching slides and books reference is available - you can learn from our research and apply it in your own practice.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 96%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Braces & Clear Aligners Research" data-text="Belleville Dental research on braces vs clear aligners. We studied our own patients with books and teaching material. Clear aligners finished treatment faster, were easy to clean and patients were more happy. Metal braces are still best for very difficult cases. Full research with books, teaching notes and case photos is available from Belleville Dental.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="kids" data-aos="fade-up" data-aos-delay="200"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1600172454284-4024448ae8c6?w=600" class="card-img-top research-card-img" alt="Kids Dentistry Research"><div class="card-body"><span class="badge bg-info text-dark">KIDS</span><span class="research-date">Nov 2025</span><h4 class="research-card-title">Why Kids Fear Dentist? And How We Fix It</h4><p class="research-card-text">Survey of 100 parents. 70% kids fear dentist because of first bad visit. Play therapy reduced fear by 80%.</p><p><b>Author:</b> Dr. Sana Malik | <b>Parents:</b> 100</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Why Kids Fear Dentist?" data-text="Survey of 100 parents. Main reason is fear from parents stories and first painful visit. Our play room + friendly talk reduced fear by 80% in second visit.">Read Full Study</button></div></div></div>
+      <!-- CARD 3 - KIDS -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="kids" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 research-card">
+          <img src="images/kid-dentistry.jpeg?w=600" class="card-img-top research-card-img" alt="Kids Dentistry Research">
+          <div class="card-body">
+            <span class="badge bg-info text-dark">KIDS</span><span class="research-date">Nov 2025</span>
+            <h4 class="research-card-title">Kids Dentistry Research - How We Remove Fear And Make Kids Happy At Dentist</h4>
+            <p class="research-card-text">This research is about why kids fear the dentist and how we fix it at Belleville Dental. We talked to parents, studied child psychology books and used our teaching experience to make a friendly method. Play therapy, soft talk and small rewards reduced fear by a big number. Parents and students can also get this research from us with full teaching guide and books list to learn kids handling in a professional way.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 97%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Kids Dentistry Research - Fear Free Treatment" data-text="Belleville Dental research on kids fear. Main reason is fear from parents stories and first painful visit. With play room, friendly talk and teaching-based method, fear reduced by 80% in second visit. This complete research with books reference, teaching guide and parent counselling notes is available from Belleville Dental.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="whitening" data-aos="fade-up"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" class="card-img-top research-card-img" alt="Whitening Research"><div class="card-body"><span class="badge bg-primary">WHITENING</span><span class="research-date">Oct 2025</span><h4 class="research-card-title">Teeth Whitening: Is It Safe For Sensitive Teeth?</h4><p class="research-card-text">Test on 50 patients with sensitive teeth. New gel whitening caused 0% pain, and teeth became 3 shades whiter.</p><p><b>Author:</b> Dr. Ayesha Khan | <b>Patients:</b> 50</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Teeth Whitening Safe For Sensitive Teeth?" data-text="Test on 50 patients with sensitive teeth. New low-power gel gave 3 shades whiter teeth with 0% pain. Old bleach method caused pain in 40% patients.">Read Full Study</button></div></div></div>
+      <!-- CARD 4 - WHITENING -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="whitening" data-aos="fade-up">
+        <div class="card h-100 research-card">
+          <img src="images/whitening-teeth.jpeg?w=600" class="card-img-top research-card-img" alt="Whitening Research">
+          <div class="card-body">
+            <span class="badge bg-primary">WHITENING</span><span class="research-date">Oct 2025</span>
+            <h4 class="research-card-title">Teeth Whitening Research - Safe Whitening For Sensitive Teeth With New Gel</h4>
+            <p class="research-card-text">In this study we tested new whitening gel on patients with sensitive teeth at our clinic. We followed international books, teaching protocols and our own clinical notes to make whitening safe and painless. Teeth became 3 shades whiter with almost no pain. If you want to learn this safe method, you can get our complete research with step-by-step teaching and books reference from Belleville Dental.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 95%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Teeth Whitening Research - Safe For Sensitive Teeth" data-text="Belleville Dental research on whitening for sensitive teeth. With new low-power gel and teaching-based protocol, teeth became 3 shades whiter with 0% pain. Old bleach method caused pain in many patients. Full research with books reference, teaching steps and safety guide is available from Belleville Dental.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="implant" data-aos="fade-up" data-aos-delay="100"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600" class="card-img-top research-card-img" alt="Root Canal Research"><div class="card-body"><span class="badge bg-success">IMPLANT</span><span class="research-date">Sep 2025</span><h4 class="research-card-title">Single Visit Root Canal - Safe Or Not?</h4><p class="research-card-text">Study on 110 root canal patients. Single visit is safe for 92% cases, and patients save time and money.</p><p><b>Author:</b> Dr. Ahmed Raza | <b>Patients:</b> 110</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Single Visit Root Canal" data-text="Study on 110 patients. Single visit Root Canal is safe for 92% cases. Only patients with big infection need 2 visits. Patients save 1 extra visit and cost.">Read Full Study</button></div></div></div>
+      <!-- CARD 5 - ROOT CANAL / IMPLANT CATEGORY SAME RAKHA HAI TAAKE FILTER NA TOOTE -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="implant" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 research-card">
+          <img src="images/root-canal.jpeg?w=600" class="card-img-top research-card-img" alt="Root Canal Research">
+          <div class="card-body">
+            <span class="badge bg-success">ROOT CANAL</span><span class="research-date">Sep 2025</span>
+            <h4 class="research-card-title">Single Visit Root Canal Research - Safe, Painless & Time Saving Method</h4>
+            <p class="research-card-text">This is our special research on single visit root canal at Belleville Dental. Many patients fear root canal and avoid treatment. We combined our real clinic cases with dental books and teaching material to prove single visit is safe for most patients. It saves time, cost and fear. Students and doctors can also get this full research from us with teaching videos notes and books reference to learn this modern technique.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 99%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Single Visit Root Canal Research" data-text="Belleville Dental research on single visit root canal. With proper diagnosis, books-based protocol and teaching method, single visit is safe for most cases. Only patients with big infection need 2 visits. Patients save 1 extra visit and cost. Full research with books reference and teaching notes is available from Belleville Dental.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="col-md-6 col-lg-4 research-card-item" data-category="braces" data-aos="fade-up" data-aos-delay="200"><div class="card h-100 research-card"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600" class="card-img-top research-card-img" alt="Smile Research"><div class="card-body"><span class="badge bg-warning text-dark">BRACES</span><span class="research-date">Aug 2025</span><h4 class="research-card-title">Smile Design Changes Confidence - 95% Patients Agree</h4><p class="research-card-text">After smile design, 95% patients said they smile more in photos and feel confident in job interviews.</p><p><b>Author:</b> Dr. Sana Malik | <b>Patients:</b> 70</p><button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Smile Design Changes Confidence" data-text="After smile design, 95% patients said they smile more in photos. 80% said they feel more confident in job and social life. Smile is not only teeth, it is confidence.">Read Full Study</button></div></div></div>
+      <!-- CARD 6 - SMILE DESIGN / BRACES -->
+      <div class="col-md-6 col-lg-4 research-card-item" data-category="braces" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 research-card">
+          <img src="images/confident-smile.jpeg?w=600" class="card-img-top research-card-img" alt="Smile Research">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark">SMILE DESIGN</span><span class="research-date">Aug 2025</span>
+            <h4 class="research-card-title">Smile Design Research - How A New Smile Changes Confidence & Life</h4>
+            <p class="research-card-text">This research is about smile design and how it changes confidence at Belleville Dental. We studied our smile design cases with the help of cosmetic dentistry books and teaching lectures. After treatment, most patients said they smile more in photos and feel confident in job and social life. This research proves smile is not only teeth, it is confidence. Full study with books, teaching and before-after learning material is available from us.</p>
+            <p><b>By:</b> Belleville Dental Team | <b>Patient Satisfied:</b> 98%</p>
+            <button class="btn btn-outline-primary btn-sm research-read-btn" data-title="Smile Design Research - Confidence" data-text="Belleville Dental research on smile design. After smile design, most patients said they smile more in photos and feel more confident in job and social life. We used cosmetic books and teaching material for this study. Full research with books reference and teaching guide is available from Belleville Dental.">Read Full Study</button>
+          </div>
+        </div>
+      </div>
 
-</div></div></section>
+    </div>
+  </div>
+</section>
 
-<!-- ================= JOIN RESEARCH ================= -->
-<section class="py-5 join-research-section" id="join-research"><div class="container"><div class="row g-4 align-items-center">
-  <div class="col-lg-6" data-aos="fade-right"><h2 class="join-title">Want To Join Our Research?</h2><p class="join-text">Volunteers get free checkup, free X-Ray, and discount on treatment. Fill form, we will WhatsApp you.</p><ul class="join-list"><li><i class="fa-solid fa-circle-check"></i> Free Checkup + X-Ray</li><li><i class="fa-solid fa-circle-check"></i> Discount on Treatment</li><li><i class="fa-solid fa-circle-check"></i> Your Data is 100% Private</li></ul></div>
-  <div class="col-lg-6" data-aos="fade-left"><div class="card join-card"><div class="card-body"><h4>Volunteer Form</h4><form id="researchForm"><input type="text" class="form-control research-input mb-3" placeholder="Your Name *" required><input type="tel" class="form-control research-input mb-3" placeholder="Phone Number *" required><select class="form-select research-input mb-3"><option>Implant Research</option><option>Braces Research</option><option>Kids Dentistry Research</option><option>Whitening Research</option></select><button class="btn btn-primary w-100 join-btn">Join Research on WhatsApp</button></form></div></div></div>
-</div></div></section>
+<!-- ================= 07 - JOIN RESEARCH ================= -->
+<section class="py-5 join-research-section" id="join-research">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="join-title">Want To Join Our Research?</h2>
+        <p class="join-text">Volunteers get free checkup, free X-Ray, and discount on treatment. Fill form, we will WhatsApp you.</p>
+        <ul class="join-list">
+          <li><i class="fa-solid fa-circle-check"></i> Free Checkup + X-Ray</li>
+          <li><i class="fa-solid fa-circle-check"></i> Discount on Treatment</li>
+          <li><i class="fa-solid fa-circle-check"></i> Your Data is 100% Private</li>
+        </ul>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="card join-card">
+          <div class="card-body">
+            <h4>Volunteer Form</h4>
+            <form id="researchForm">
+              <input type="text" class="form-control research-input mb-3" placeholder="Your Name *" required>
+              <input type="tel" class="form-control research-input mb-3" placeholder="Phone Number *" required>
+              <select class="form-select research-input mb-3">
+                <option>Implant Research</option>
+                <option>Braces Research</option>
+                <option>Kids Dentistry Research</option>
+                <option>Whitening Research</option>
+              </select>
+              <button class="btn btn-primary w-100 join-btn">Join Research on WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- ================= COUNTER ================= -->
-<section class="pb-5 counter-section"><div class="container"><div class="row text-center g-4">
-  <div class="col-md-3 col-6" data-aos="fade-up"><div class="counter-box"><h2><span class="counter" data-target="15">0</span>+</h2><p>Research Studies</p></div></div>
-  <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100"><div class="counter-box"><h2><span class="counter" data-target="600">0</span>+</h2><p>Patients in Studies</p></div></div>
-  <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200"><div class="counter-box"><h2><span class="counter" data-target="98">0</span>%</h2><p>Success Rate</p></div></div>
-  <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300"><div class="counter-box"><h2><span class="counter" data-target="3">0</span></h2><p>Doctors Researching</p></div></div>
-</div></div></section>
+<!-- ================= 08 - COUNTER ================= -->
+<section class="pb-5 counter-section">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-3 col-6" data-aos="fade-up">
+        <div class="counter-box"><h2><span class="counter" data-target="15">0</span>+</h2><p>Research Studies</p></div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="counter-box"><h2><span class="counter" data-target="600">0</span>+</h2><p>Patients in Studies</p></div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="counter-box"><h2><span class="counter" data-target="98">0</span>%</h2><p>Success Rate</p></div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="counter-box"><h2><span class="counter" data-target="3">0</span></h2><p>Doctors Researching</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- ================= FOOTER ================= -->
+<!-- ================= 09 - FOOTER ================= -->
 <footer class="pt-5 pb-3 main-footer">
   <div class="container footer-container">
     <div class="row footer-row">
-
-      <div class="col-md-3 footer-about"><img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img"><p class="footer-about-text">Belleville Dental is a trusted dental clinic on Main Tariq Road, Karachi. For over 10 years, we have been helping families smile with confidence through painless treatments, modern equipment and honest pricing.</p><p class="footer-about-text">From cleaning, filling and braces to whitening, implants and kids dental care - we treat every patient like family.</p><p class="footer-rating">★★★★★ <small>4.9 / 5 Rated by 5000+ Patients</small></p></div>
-  
+      <div class="col-md-3 footer-about"><img src="images/favicon.jfif" alt="Belleville Dental" class="footer-logo-img">
+        <p class="footer-about-text">Belleville Dental is a trusted dental clinic on Main Tariq Road, Karachi. For over 10 years, we have helped families smile with confidence - without pain, without fear, and with honest prices.</p>
+        <p class="footer-about-text">From cleaning, filling and braces to whitening, implants and kids care - we treat every patient like family.</p>
+      </div>
       <div class="col-md-3 footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="professional.html">Professional Education</a></li><li><a href="patient.html">Patient Education</a></li><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
       <div class="col-md-3 footer-links"><h4>More Links</h4><ul><li><a href="about.html#gallery">Gallery</a></li><li><a href="contact.html#queries">Queries / FAQ</a></li><li><a href="professional.html">Courses</a></li><li><a href="professional.html">Help Documents</a></li><li><a href="sitemap.html">Site Map</a></li></ul></div>
-      <div class="col-md-3 footer-contact"><h4>Contact</h4><p><a href="https://www.google.com/maps?q=Tariq+Road+Karachi" target="_blank"><i class="fa-solid fa-location-dot"></i> Main Tariq Road, Karachi</a></p><p><a href="tel:02134567890"><i class="fa-solid fa-phone"></i> 021-34567890</a></p><p><a href="https://wa.me/923152433976" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03152433976 (WhatsApp)</a></p><p><a href="mailto:info@bellevilledental.com"><i class="fa-solid fa-envelope"></i> info@bellevilledental.com</a></p><p><i class="fa-solid fa-clock"></i> Mon - Sat: 10 AM - 09 PM</p></div>
+      <div class="col-md-3 footer-contact"><h4>Contact</h4><p><a href="https://www.google.com/maps?q=Tariq+Road+Karachi" target="_blank"><i class="fa-solid fa-location-dot"></i> Main Tariq Road, Karachi</a></p><p><a href="tel:02134567890"><i class="fa-solid fa-phone"></i> 021-34567890</a></p><p><a href="https://wa.me/923152433976" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03152433976 (WhatsApp)</a></p><p><a href="mailto:info@bellevilledental.com"><i class="fa-solid fa-envelope"></i> dawoodkhokhar748@gmail.com
+</a></p><p><i class="fa-solid fa-clock"></i> Mon - Sat: 10 AM - 09 PM</p></div>
     </div><hr><p class="text-center footer-copy">© 2026 Belleville Dental. All Rights Reserved. | <a href="sitemap.html">Site Map</a></p>
   </div>
 </footer>
 
-<!-- Research Detail Modal -->
+<!-- ================= 10 - RESEARCH DETAIL MODAL ================= -->
 <div class="modal fade" id="researchModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="researchModalTitle">Research</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="researchModalText"></div><div class="modal-footer"><a href="https://wa.me/923152433976" target="_blank" class="btn btn-success">Ask on WhatsApp</a></div></div></div></div>
 
+<!-- ================= 11 - TICKER ================= -->
 <div class="ticker-bar"><div class="ticker-text" id="tickerText">Loading date, time & location...</div></div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

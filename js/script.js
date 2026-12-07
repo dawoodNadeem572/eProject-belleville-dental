@@ -1,5 +1,21 @@
+// ==================================================================
+//  BELLEVILLE DENTAL - script.js
+//  SEQUENCE: 00 Global > 01 Common > 02 Index > 03 About >
+//  04 Professional > 05 Patient > 06 Research > 07 Products >
+//  08 Contact > 09 Sitemap
+// ==================================================================
+
+/* ================================================================== */
+/*  00 - GLOBAL - SAB PAGES PE CHALTA HAI                             */
+/* ================================================================== */
+
 // AOS START
 AOS.init({ duration: 800, once: true, offset: 80 });
+
+/* ================================================================== */
+/*  01 - COMMON - TOP BAR + COUNTER - SAB PAGES ME HAI                */
+/*  Counter + Visitor Count + Date/Time/Ticker + Geolocation           */
+/* ================================================================== */
 
 // COUNTER 0 SE SHURU
 const counters = document.querySelectorAll('.counter');
@@ -42,6 +58,27 @@ if(navigator.geolocation){
   }, () => {}, { timeout: 5000 });
 }
 
+/* ================================================================== */
+/*  02 - INDEX.HTML                                                    */
+/*  Video Modal - Video band karne pe ruk jaye                         */
+/* ================================================================== */
+
+// VIDEO MODAL - Video band karne pe ruk jaye
+const videoModal = document.getElementById('videoModal');
+if(videoModal){
+  videoModal.addEventListener('show.bs.modal', e => {
+    document.getElementById('videoFrame').src = e.relatedTarget.dataset.video;
+  });
+  videoModal.addEventListener('hidden.bs.modal', () => {
+    document.getElementById('videoFrame').src = '';
+  });
+}
+
+/* ================================================================== */
+/*  03 - ABOUT.HTML                                                    */
+/*  Gallery Filter                                                      */
+/* ================================================================== */
+
 // GALLERY FILTER - About Page
 document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -58,6 +95,17 @@ document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
   });
 });
 
+/* ================================================================== */
+/*  04 - PROFESSIONAL.HTML                                              */
+/*  Is page ka alag JS nahi hai.                                       */
+/*  Sirf Common wala chalta hai - Counter + Top Bar + Ticker           */
+/* ================================================================== */
+
+/* ================================================================== */
+/*  05 - PATIENT.HTML                                                  */
+/*  Patient Filter                                                     */
+/* ================================================================== */
+
 // PATIENT FILTER
 document.querySelectorAll('.patient-filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -70,102 +118,10 @@ document.querySelectorAll('.patient-filter-btn').forEach(btn => {
   });
 });
 
-// VIDEO MODAL - Video band karne pe ruk jaye
-const videoModal = document.getElementById('videoModal');
-if(videoModal){
-  videoModal.addEventListener('show.bs.modal', e => {
-    document.getElementById('videoFrame').src = e.relatedTarget.dataset.video;
-  });
-  videoModal.addEventListener('hidden.bs.modal', () => {
-    document.getElementById('videoFrame').src = '';
-  });
-}
-
-// Show message, wait till user sees it, then reset after 3 sec
-function showAppointmentMsg(text, bgColor, borderColor, textColor){
-  let msgBox = document.getElementById('appointmentMsg');
-  msgBox.textContent = text;
-  msgBox.style.color = textColor;
-  msgBox.style.fontWeight = '700';
-  msgBox.style.background = bgColor;
-  msgBox.style.padding = '10px';
-  msgBox.style.borderRadius = '8px';
-  msgBox.style.border = '1px solid ' + borderColor;
-
-  let observer = new IntersectionObserver(function(entries){
-    if(entries[0].isIntersecting){
-      setTimeout(function(){
-        msgBox.textContent = 'Fill this form, we will call you to confirm your appointment.';
-        msgBox.style.color = '';
-        msgBox.style.fontWeight = '';
-        msgBox.style.background = '';
-        msgBox.style.padding = '';
-        msgBox.style.borderRadius = '';
-        msgBox.style.border = '';
-      }, 30000);
-      observer.disconnect();
-    }
-  });
-  observer.observe(msgBox);
-}
-
-// APPOINTMENT FORM - WhatsApp
-const apptForm = document.getElementById('appointmentForm');
-if(apptForm){
-  apptForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    const clinicNumber = "923152433976";
-    let inputs = this.querySelectorAll('.appointment-input');
-    let text = "Hello Belleville Dental, I want to book an appointment.%0A%0A" +
-      "Name: " + inputs[0].value + "%0A" +
-      "Phone: " + inputs[1].value + "%0A" +
-      "Service: " + inputs[2].value + "%0A" +
-      "Doctor: " + inputs[3].value + "%0A" +
-      "Date: " + inputs[4].value + "%0A" +
-      "Time: " + inputs[5].value + "%0A" +
-      "Message: " + inputs[6].value;
-
-       // Save in Local Storage + Duplicate Check
-    let oldData = JSON.parse(localStorage.getItem('appointments') || '[]');
-
-    // Check: Kya is bande ne isi date + time pe pehle se appointment li hui hai?
-    let alreadyBooked = oldData.find(function(a){
-      return a.phone === inputs[1].value && a.date === inputs[4].value && a.time === inputs[5].value;
-    });
-
-    // WARRNING MSG SHOW 
-          if(alreadyBooked){
-      showAppointmentMsg('You have already booked an appointment for this date and time! Please select a different date or time.', '#ffebee', '#ef9a9a', '#d32f2f');
-      return;
-    }
-    oldData.push({ name: inputs[0].value, phone: inputs[1].value, service: inputs[2].value, doctor: inputs[3].value, date: inputs[4].value, time: inputs[5].value, message: inputs[6].value });
-    localStorage.setItem('appointments', JSON.stringify(oldData));
-    renderAppointments();
-
-    window.open("https://wa.me/" + clinicNumber + "?text=" + text, "_blank");
-
-    // Confirmation Msg Show
-    showAppointmentMsg('Your appointment is confirmed! Thank you ' + inputs[0].value + '. WhatsApp is opening, please send the message to complete your booking.', '#e8f5e9', '#a5d6a7', '#2e7d32');
-  });
-}
-
-// CONTACT FORM - WhatsApp
-const contactForm = document.getElementById('contactForm');
-if(contactForm){
-  contactForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    const clinicNumber = "923152433976";
-    let inputs = this.querySelectorAll('.contact-input');
-    let text = "Hello Belleville Dental, New Contact Message.%0A%0A" +
-      "Name: " + inputs[0].value + "%0A" +
-      "Phone / Email: " + inputs[1].value + "%0A" +
-      "Subject: " + inputs[2].value + "%0A" +
-      "Message: " + inputs[3].value;
-    window.open("https://wa.me/" + clinicNumber + "?text=" + text, "_blank");
-    alert('Thank you ' + inputs[0].value + '! WhatsApp is opening, just press Send.');
-    this.reset();
-  });
-}
+/* ================================================================== */
+/*  06 - RESEARCH.HTML                                                 */
+/*  Research Filter + Research Modal + Volunteer Form                 */
+/* ================================================================== */
 
 // RESEARCH FILTER
 document.querySelectorAll('.research-filter-btn').forEach(btn => {
@@ -200,6 +156,11 @@ if(researchForm){
     this.reset();
   });
 }
+
+/* ================================================================== */
+/*  07 - PRODUCTS.HTML                                                 */
+/*  Products Filter + Cart System - LocalStorage + Qty + Remove       */
+/* ================================================================== */
 
 // PRODUCTS FILTER
 document.querySelectorAll('.product-filter-btn').forEach(btn => {
@@ -322,6 +283,97 @@ if(addMoreBtn){
 updateCart();
 // ================= CART SYSTEM - END =================
 
+/* ================================================================== */
+/*  08 - CONTACT.HTML                                                  */
+/*  Appointment Form + Contact Form + My Booked Appointments           */
+/* ================================================================== */
+
+// Show message, wait till user sees it, then reset after 3 sec
+function showAppointmentMsg(text, bgColor, borderColor, textColor){
+  let msgBox = document.getElementById('appointmentMsg');
+  msgBox.textContent = text;
+  msgBox.style.color = textColor;
+  msgBox.style.fontWeight = '700';
+  msgBox.style.background = bgColor;
+  msgBox.style.padding = '10px';
+  msgBox.style.borderRadius = '8px';
+  msgBox.style.border = '1px solid ' + borderColor;
+
+  let observer = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){
+      setTimeout(function(){
+        msgBox.textContent = 'Fill this form, we will call you to confirm your appointment.';
+        msgBox.style.color = '';
+        msgBox.style.fontWeight = '';
+        msgBox.style.background = '';
+        msgBox.style.padding = '';
+        msgBox.style.borderRadius = '';
+        msgBox.style.border = '';
+      }, 30000);
+      observer.disconnect();
+    }
+  });
+  observer.observe(msgBox);
+}
+
+// APPOINTMENT FORM - WhatsApp
+const apptForm = document.getElementById('appointmentForm');
+if(apptForm){
+  apptForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const clinicNumber = "923152433976";
+    let inputs = this.querySelectorAll('.appointment-input');
+    let text = "Hello Belleville Dental, I want to book an appointment.%0A%0A" +
+      "Name: " + inputs[0].value + "%0A" +
+      "Phone: " + inputs[1].value + "%0A" +
+      "Service: " + inputs[2].value + "%0A" +
+      "Doctor: " + inputs[3].value + "%0A" +
+      "Date: " + inputs[4].value + "%0A" +
+      "Time: " + inputs[5].value + "%0A" +
+      "Message: " + inputs[6].value;
+
+       // Save in Local Storage + Duplicate Check
+    let oldData = JSON.parse(localStorage.getItem('appointments') || '[]');
+
+    // Check: Kya is bande ne isi date + time pe pehle se appointment li hui hai?
+    let alreadyBooked = oldData.find(function(a){
+      return a.phone === inputs[1].value && a.date === inputs[4].value && a.time === inputs[5].value;
+    });
+
+    // WARRNING MSG SHOW 
+          if(alreadyBooked){
+      showAppointmentMsg('You have already booked an appointment for this date and time! Please select a different date or time.', '#ffebee', '#ef9a9a', '#d32f2f');
+      return;
+    }
+    oldData.push({ name: inputs[0].value, phone: inputs[1].value, service: inputs[2].value, doctor: inputs[3].value, date: inputs[4].value, time: inputs[5].value, message: inputs[6].value });
+    localStorage.setItem('appointments', JSON.stringify(oldData));
+    renderAppointments();
+
+    window.open("https://wa.me/" + clinicNumber + "?text=" + text, "_blank");
+
+    // Confirmation Msg Show
+    showAppointmentMsg('Your appointment is confirmed! Thank you ' + inputs[0].value + '. WhatsApp is opening, please send the message to complete your booking.', '#e8f5e9', '#a5d6a7', '#2e7d32');
+  });
+}
+
+// CONTACT FORM - WhatsApp
+const contactForm = document.getElementById('contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const clinicNumber = "923152433976";
+    let inputs = this.querySelectorAll('.contact-input');
+    let text = "Hello Belleville Dental, New Contact Message.%0A%0A" +
+      "Name: " + inputs[0].value + "%0A" +
+      "Phone / Email: " + inputs[1].value + "%0A" +
+      "Subject: " + inputs[2].value + "%0A" +
+      "Message: " + inputs[3].value;
+    window.open("https://wa.me/" + clinicNumber + "?text=" + text, "_blank");
+    alert('Thank you ' + inputs[0].value + '! WhatsApp is opening, just press Send.');
+    this.reset();
+  });
+}
+
 // ===== MY BOOKED APPOINTMENTS - Show List =====
 function renderAppointments(){
   let listBox = document.getElementById('appointmentsList');
@@ -386,3 +438,9 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 });
+
+/* ================================================================== */
+/*  09 - SITEMAP.HTML                                                 */
+/*  Is page ka alag JS nahi hai.                                      */
+/*  Sirf Common wala chalta hai - Top Bar + Ticker + Counter          */
+/* ================================================================== */
