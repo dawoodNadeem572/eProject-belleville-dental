@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="shortcut icon" href="images/favicon.jfif" type="image/x-icon">
   <title>Contact Us - Belleville Dental</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -35,6 +35,7 @@
         <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
         <li class="nav-item"><a class="btn btn-primary book-btn ms-lg-3" href="contact.html#myAppointments">Appointments</a></li>
+        <li class="nav-item" style="visibility:hidden; pointer-events:none;" aria-hidden="true"><button class="btn btn-success ms-lg-2 cart-btn" type="button" tabindex="-1"><i class="fa-solid fa-cart-shopping"></i> Cart (<span>0</span>)</button></li>
       </ul>
     </div>
   </div>
@@ -53,7 +54,7 @@
   </div>
 </section>
 
-<!-- ================= CONTACT INFO CARDS - Purana contact.html Se ================= -->
+<!-- ================= CONTACT INFO CARDS ================= -->
 <section class="py-5 contact-info-section">
   <div class="container">
     <div class="row g-4">
@@ -64,7 +65,7 @@
   </div>
 </section>
 
-<!-- ================= APPOINTMENT FORM - Purana appointment.html Se ================= -->
+<!-- ================= APPOINTMENT FORM ================= -->
 <section class="py-5 appointment-section" id="appointment">
   <div class="container">
     <div class="row g-4">
@@ -76,11 +77,11 @@
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-user"></i> Full Name *</label><input type="text" class="form-control appointment-input" placeholder="Enter your full name" required></div>
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-phone"></i> Phone Number *</label><input type="tel" class="form-control appointment-input" placeholder="03XX - XXXXXXX" required></div>
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-tooth"></i> Select Service *</label><select class="form-select appointment-input" required><option value="" selected>Choose Service</option><option>Teeth Cleaning</option><option>Teeth Whitening</option><option>Braces & Aligners</option><option>Root Canal</option><option>Dental Implant</option><option>Kids Dentistry</option><option>General Checkup</option></select></div>
-            <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-user-doctor"></i> Select Doctor</label><select class="form-select appointment-input"><option selected>Any Doctor</option><option>Dr. Ayesha Khan</option><option>Dr. Ahmed Raza</option><option>Dr. Sana Malik</option></select></div>
+            <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-user-doctor"></i> Select Doctor</label><select class="form-select appointment-input"><option selected>Any Doctor</option><option>Dr. Ayesha Khan</option><option>Dr. Ahmed Raza</option><option>Dr. Sana Malik</option><option>Dr. Dawood</option><option>Dr. Fatima Ali</option><option>Dr. Bilal Sheikh</option><option>Dr. Mahnoor Khan</option><option>Dr. Usman Tariq</option><option>Dr. Hira Shah</option><option>Dr. Ali Hassan</option><option>Dr. Zainab Akhtar</option><option>Dr. Imran Khan</option><option>Dr. Ayesha Siddiqui</option><option>Dr. Omar Farooq</option><option>Dr. Sara Ahmed</option></select></div>
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-calendar-days"></i> Select Date *</label><input type="date" class="form-control appointment-input" required></div>
             <div class="col-md-6"><label class="form-label"><i class="fa-solid fa-clock"></i> Select Time *</label><select class="form-select appointment-input" required><option value="" selected>Choose Time</option><option>10:00 AM - 11:00 AM</option><option>11:00 AM - 12:00 PM</option><option>04:00 PM - 05:00 PM</option><option>05:00 PM - 06:00 PM</option><option>07:00 PM - 08:00 PM</option></select></div>
             <div class="col-12"><label class="form-label"><i class="fa-solid fa-message"></i> Your Problem / Message</label><textarea class="form-control appointment-input" rows="3" placeholder="Tell us about your problem... e.g. Tooth pain from 2 days"></textarea></div>
-            <div class="col-12"><button type="submit" class="btn btn-primary w-100 appointment-btn"><i class="fa-solid fa-check"></i> Send Appointment Request</button><p class="appointment-note">By booking, you agree to be contacted by our clinic for confirmation.</p></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary w-100 appointment-btn"><i class="fa-solid fa-check"></i>Request For Appointment</button><p class="appointment-note">By booking, you agree to be contacted by our clinic for confirmation.</p></div>
           </div></form>
         </div></div>
       </div>
@@ -101,7 +102,7 @@
   </div>
 </section>
 
-<!-- ================= CONTACT FORM + MAP - Purana contact.html Se ================= -->
+<!-- ================= CONTACT FORM + MAP ================= -->
 <section class="pb-5 contact-form-section">
   <div class="container"><div class="row g-4">
     <div class="col-lg-6" data-aos="fade-right"><div class="card contact-card"><div class="card-body contact-body">

@@ -60,7 +60,7 @@ if(navigator.geolocation){
 
 /* ================================================================== */
 /*  02 - INDEX.HTML                                                    */
-/*  Video Modal - Video band karne pe ruk jaye                         */
+/*  Video Modal                         */
 /* ================================================================== */
 
 // VIDEO MODAL - Video band karne pe ruk jaye
@@ -97,8 +97,6 @@ document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
 
 /* ================================================================== */
 /*  04 - PROFESSIONAL.HTML                                              */
-/*  Is page ka alag JS nahi hai.                                       */
-/*  Sirf Common wala chalta hai - Counter + Top Bar + Ticker           */
 /* ================================================================== */
 
 /* ================================================================== */

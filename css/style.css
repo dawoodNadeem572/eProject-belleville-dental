@@ -1,13 +1,13 @@
-/* ================================================================== */
-/*  BELLEVILLE DENTAL - style.css                                     */
-/*  SEQUENCE: 00 Global > 01 Common > 02 Index > 03 About >          */
-/*  04 Professional > 05 Patient > 06 Research > 07 Products >       */
-/*  08 Contact > 09 Sitemap                                          */
-/* ================================================================== */
+/* ================================================================
+   BELLEVILLE DENTAL - style.css
+   SEQUENCE: 00 Global > 01 Common > 02 Index > 03 About >
+   04 Professional > 05 Patient > 06 Research > 07 Products >
+   08 Contact > 09 Sitemap
+   ================================================================ */
 
-/* ================================================================== */
-/*  00 - POORI WEBSITE KA THEME - VARIABLES + GLOBAL                  */
-/* ================================================================== */
+/* ================================================================
+   00 - GLOBAL - Variables + Page Ka Base
+   ================================================================ */
 :root{
   --primary: #0A4D8C;
   --secondary: #00B4D8;
@@ -17,57 +17,64 @@
   --grey: #6c757d;
   --card-radius: 15px;
   --main-font: 'Segoe UI', Arial, sans-serif;
-  --logo-size: 55px;
   --footer-logo-size: 70px;
 }
-*{ font-family: var(--main-font); }
-body{ background: var(--white); color: var(--black); overflow-x: hidden; }
-body{ padding-bottom: 38px; }
+*{ font-family: var(--main-font); box-sizing: border-box; }
+html{ scrollbar-gutter: stable; overflow-x: clip; }
+html, body{ max-width: 100%; overflow-x: clip; }
+body{ background: var(--white); color: var(--black); padding-bottom: 38px; padding-right: 0 !important; }
+body.offcanvas-open, body.modal-open{ padding-right: 0 !important; }
+img, iframe{ max-width: 100%; }
+section{ overflow-x: clip; }
 
-/* ================================================================== */
-/*  01 - COMMON - SAB PAGES ME HAI                                    */
-/*  Top Bar + Navbar + Line Animation + Page Hero + Counter + Footer  */
-/*  + Ticker                                                           */
-/* ================================================================== */
+/* ================================================================
+   01 - COMMON - Top Bar + Navbar + Hero + Counter + Footer + Ticker
+   ================================================================ */
 
-/* ============ TOP BAR - Visitor Count ============ */
+/* ----- Top Bar ----- */
 .top-bar{ background: var(--primary); color: var(--white); font-size: 13px; padding: 6px 0; }
 .top-bar b{ color: #ffe600; }
 
-/* ============ NAVBAR ============ */
+/* ----- Navbar ----- */
 .main-navbar{ background: var(--white) !important; box-shadow: 0 2px 15px rgba(0,0,0,0.1); padding: 8px 0; }
 .logo-brand{ padding: 0; display: flex; align-items: center; }
-.logo-img{ width: 70px; height: 70px; object-fit: cover; border-radius: 50%; box-shadow: 1px  1px 7px var(--primary); }
-.brand-name{ color: var(--primary); }
-
-.nav-list .nav-link{ color: var(--black) !important; font-weight: 600; margin: 0 4px; position: relative; transition: 0.3s; }
+.logo-img{ width: 70px; height: 70px; object-fit: cover; border-radius: 50%; box-shadow: 1px 1px 7px var(--primary); }
+.brand-name{ color: var(--primary); white-space: nowrap; font-size: 15px; }
+.nav-list .nav-link{ color: var(--black) !important; font-weight: 600; margin: 0 2px; position: relative; transition: 0.3s; white-space: nowrap; font-size: 14px; }
 .nav-list .nav-link::after{ content:''; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--secondary); transition: 0.3s; border-radius: 5px; }
 .nav-list .nav-link:hover, .nav-list .nav-link.active{ color: var(--primary) !important; }
 .nav-list .nav-link:hover::after, .nav-list .nav-link.active::after{ width: 100%; }
-.book-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 20px !important; font-weight: 600; }
+.book-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 14px !important; font-weight: 600; white-space: nowrap; }
+/* CONDITION - Sirf Mobile Menu - 991px se neeche menu khulta hai */
+@media (max-width: 991px){
+  .nav-list{ gap: 0 !important; }
+  .nav-list .nav-item{ margin-bottom: 8px !important; width: 100%; }
+  .nav-list .nav-item .book-btn{ display: block !important; width: 100% !important; text-align: center; margin: 0 0 8px !important; padding: 10px 15px !important; }
+  .nav-list .nav-item:last-child .book-btn{ margin-bottom: 0 !important; }
+}
 
-/* ============ LINE BY LINE ANIMATION ============ */
+/* ----- Line Animation ----- */
 .line{ display: block; overflow: hidden; padding-bottom: 6px; }
 .line-inner{ display: block; transform: translateY(110%); opacity: 0; animation: lineUp 0.9s ease forwards; }
 .line:nth-child(1) .line-inner{ animation-delay: 0.1s; }
 .line:nth-child(2) .line-inner{ animation-delay: 0.5s; }
 @keyframes lineUp{ to{ transform: translateY(0); opacity: 1; } }
 
-/* ============ PAGE HERO - COMMON - About / Professional / Patient / Research / Products / Contact / Sitemap ============ */
-.page-hero{ position: relative; height: 40vh; min-height: 280px; background-size: cover; background-position: center; color: var(--white); }
+/* ----- Page Hero - About / Professional / Patient / Research / Products / Contact / Sitemap ----- */
+.page-hero{ position: relative; height: 40vh; min-height: 280px; background-size: cover; background-position: center; color: var(--white); overflow: hidden; }
 .page-hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,77,140,0.75); }
 .page-hero-content{ position: relative; z-index: 2; }
 .page-hero-title{ font-size: 48px; font-weight: 800; }
 .page-hero-info{ max-width: 550px; margin: 10px auto; font-size: 17px; }
 .page-hero-breadcrumb a{ color: var(--secondary); text-decoration: none; font-weight: 600; }
 
-/* ============ COUNTER - COMMON - Index / Patient / Professional ============ */
+/* ----- Counter ----- */
 .counter-section{ background: var(--white); }
 .counter-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px 10px; }
 .counter-box h2{ color: var(--primary); font-weight: 800; font-size: 36px; margin: 0; }
 .counter-box p{ color: var(--grey); font-weight: 600; margin: 5px 0 0; }
 
-/* ============ WHY SECTION - COMMON - Professional / Patient ============ */
+/* ----- Why Section - Professional / Patient ----- */
 .why-section{ background: var(--white); }
 .why-img{ border-radius: var(--card-radius); }
 .why-title{ color: var(--primary); font-weight: 800; margin-bottom: 20px; }
@@ -75,7 +82,7 @@ body{ padding-bottom: 38px; }
 .why-list li{ font-size: 17px; font-weight: 600; margin-bottom: 12px; }
 .why-btn{ background: var(--secondary) !important; border: none !important; border-radius: 30px; padding: 10px 30px !important; font-weight: 700; margin-top: 10px; }
 
-/* ============ SERVICES SECTION - COMMON - Professional / Patient ============ */
+/* ----- Services - Professional / Patient ----- */
 .services-section{ background: var(--light-bg); }
 .services-heading h2{ color: var(--primary); font-weight: 800; }
 .service-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
@@ -87,7 +94,7 @@ body{ padding-bottom: 38px; }
 .service-price span{ color: var(--secondary); font-size: 20px; font-weight: 800; }
 .service-btn{ background: var(--primary) !important; border: none !important; border-radius: 30px; padding: 8px 25px !important; font-weight: 600; }
 
-/* ============ FOOTER ============ */
+/* ----- Footer ----- */
 .main-footer{ background: var(--primary); color: var(--white); }
 .footer-logo-img{ width: var(--footer-logo-size); height: var(--footer-logo-size); object-fit: cover; border-radius: 50%; margin-bottom: 10px; background: var(--white); padding: 2px; }
 .main-footer a{ color: #d6eaff; text-decoration: none; }
@@ -95,29 +102,42 @@ body{ padding-bottom: 38px; }
 .footer-links ul{ list-style: none; padding: 0; }
 .footer-links li{ margin-bottom: 8px; }
 
-/* ============ TICKER - Bottom Scrolling ============ */
-.ticker-bar{ background: #031f3d; color: #fff; overflow: hidden; padding: 8px 0; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 999; font-size: 14px; font-weight: 600; }
-.ticker-text{ display: inline-block; white-space: nowrap; animation: tickerMove 25s linear infinite; padding-left: 100%; }
-@keyframes tickerMove{ from{ transform: translateX(0); } to{ transform: translateX(-100%); } }
+/* ----- Ticker ----- */
+.ticker-bar{ background: #031f3d; color: #fff; overflow: hidden; padding: 8px 0; position: fixed; bottom: 0; left: 0; width: 100%; max-width: 100vw; z-index: 999; font-size: 14px; font-weight: 600; }
+.ticker-text{ display: inline-block; white-space: nowrap; animation: tickerMove 25s linear infinite; will-change: transform; }
+@keyframes tickerMove{ from{ transform: translateX(100vw); } to{ transform: translateX(-100%); } }
 
-/* ================================================================== */
-/*  02 - INDEX.HTML - TOP SE BOTTOM TAK                              */
-/*  Hero Video > Counter > 6 Cards > Owner / Meet Doctor              */
-/* ================================================================== */
+/* ----- Common - Mobile - CONDITION ----- */
+@media (max-width: 768px){
+  .logo-img{ width: 45px; height: 45px; }
+  .top-bar{ font-size: 11px; }
+  .page-hero{ height: auto !important; min-height: 300px !important; padding: 80px 0 50px !important; }
+  .page-hero-title{ font-size: 30px !important; line-height: 1.3 !important; }
+}
 
-/* ============ HERO ============ */
-.hero-section{ position: relative; width: 100%; height: 100vh; min-height: 620px; max-height: 820px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white);   background-image: url(../images/home-hero.jpeg); background-size: cover; background-position: center; background-repeat: no-repeat; }
-.hero-video{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 1; }
+/* ================================================================
+   02 - INDEX - Hero > 6 Cards > Owner
+   ================================================================ */
+
+/* ----- Hero + Floating Tooth ----- */
+.hero-section{ position: relative; width: 100%; height: 100vh; min-height: 620px; max-height: 820px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); background-image: url(../images/home-hero.jpeg); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.hero-video{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .hero-overlay{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(3,31,61,0.82), rgba(3,31,61,0.55)); z-index: 2; }
-.hero-content{ position: relative; z-index: 3; padding: 0 20px; max-width: 800px; margin: 0 auto; }
+.hero-content{ position: relative; z-index: 3; padding: 0 20px; max-width: 1000px !important; margin: 0 auto; display: flex !important; align-items: center !important; gap: 30px !important; text-align: left !important; }
+.hero-text-side{ flex: 1; min-width: 0; }
+.hero-text-side .hero-info{ margin-left: 0 !important; margin-right: 0 !important; }
 .hero-small-text{ letter-spacing: 3px; color: var(--secondary); font-weight: 700; }
 .hero-title{ font-size: 55px; font-weight: 800; }
 .hero-title span{ color: var(--secondary); }
 .hero-info{ max-width: 600px; margin: 15px auto 25px; font-size: 18px; }
+.hero-buttons{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero-buttons .btn{ max-width: 280px; }
 .hero-btn1{ background: var(--secondary) !important; border: none !important; padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
 .hero-btn2{ padding: 12px 30px !important; border-radius: 30px; font-weight: 700; }
+.float-tooth{ font-size: 170px !important; line-height: 1; flex-shrink: 0; will-change: transform; transition: transform .1s; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+@keyframes toothFloat{ 0%,100%{ transform: translateY(0) rotate(-5deg); } 50%{ transform: translateY(-20px) rotate(5deg); } }
 
-/* ============ 6 CARDS ============ */
+/* ----- 6 Cards ----- */
 .quick-section{ background: var(--light-bg); }
 .quick-heading h2{ color: var(--primary); font-weight: 800; }
 .quick-card{ display: block; height: 220px; background-size: cover; background-position: center; border-radius: var(--card-radius); position: relative; overflow: hidden; text-decoration: none; transition: 0.3s; }
@@ -127,15 +147,15 @@ body{ padding-bottom: 38px; }
 .card-text h3{ font-weight: 800; margin: 0; }
 .card-text p{ margin: 0; opacity: 0.9; }
 
-/* ============ OWNER / MEET DOCTOR - HOME PAGE ============ */
+/* ----- Owner / Meet Doctor ----- */
 .owner-section{ background: var(--white); overflow: hidden; }
 .owner-img-wrap{ position: relative; }
 .owner-img-box{ border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 15px 35px rgba(10,77,140,0.18); background: var(--light-bg); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; }
 .owner-img-box img{ width: 100%; height: 100%; object-fit: cover; }
-.owner-badge{ position: absolute; bottom: 20px; left: -10px; background: var(--primary); color: var(--white); border-radius: 12px; padding: 14px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.owner-badge{ position: absolute; bottom: 20px; left: 10px; background: var(--primary); color: var(--white); border-radius: 12px; padding: 14px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
 .owner-badge h3{ margin: 0; font-weight: 800; font-size: 28px; line-height: 1; }
 .owner-badge p{ margin: 2px 0 0; font-size: 13px; font-weight: 600; opacity: 0.9; }
-.owner-badge-2{ position: absolute; top: 20px; right: -10px; background: var(--white); color: var(--primary); border-radius: 30px; padding: 8px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.owner-badge-2{ position: absolute; top: 20px; right: 10px; background: var(--white); color: var(--primary); border-radius: 30px; padding: 8px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
 .owner-label{ color: var(--secondary); font-weight: 800; letter-spacing: 3px; font-size: 13px; }
 .owner-title{ color: var(--primary); font-weight: 800; font-size: 38px; line-height: 1.2; }
 .owner-title span{ color: var(--secondary); }
@@ -151,27 +171,23 @@ body{ padding-bottom: 38px; }
 .owner-btn1{ background: var(--primary) !important; border: none !important; border-radius: 30px !important; padding: 11px 26px !important; font-weight: 700; }
 .owner-btn2{ border-radius: 30px !important; padding: 11px 26px !important; font-weight: 700; border: 2px solid var(--primary) !important; color: var(--primary) !important; }
 
-/* ----- INDEX - Mobile ----- */
+/* ----- Index - Mobile - CONDITION ----- */
 @media (max-width: 768px){
-  .hero-title{ font-size: 36px; }
-  .hero-section{ height: 70vh; }
-  .logo-img{ width: 45px; height: 45px; }
-  .top-bar{ font-size: 11px; }
-}
-@media (max-width: 768px){
+  .hero-section{ height: auto !important; min-height: 580px !important; max-height: none !important; padding: 110px 0 70px !important; }
+  .hero-video{ object-position: 50% 50% !important; }
+  .hero-title{ font-size: 34px !important; line-height: 1.25 !important; }
+  .hero-info{ font-size: 15px !important; line-height: 1.6 !important; }
+  .hero-content{ flex-direction: column !important; text-align: center !important; }
+  .hero-text-side .hero-info{ margin-left: auto !important; margin-right: auto !important; }
+  .float-tooth{ font-size: 90px !important; order: -1; }
   .owner-title{ font-size: 30px; }
-  .owner-badge{ left: 10px; }
-  .owner-badge-2{ right: 10px; }
   .owner-img-box{ aspect-ratio: 1/1; }
 }
 
-/* ================================================================== */
-/*  03 - ABOUT.HTML - TOP SE BOTTOM TAK                              */
-/*  About Hero > About Info > Why Us > Doctors > Gallery > Mission >  */
-/*  CTA                                                                */
-/* ================================================================== */
+/* ================================================================
+   03 - ABOUT - About Info > Why Us > Doctors > Gallery > Mission > CTA
+   ================================================================ */
 .about-hero{ background-image: url(../images/about-hero.jpeg); }
-
 .about-img{ border-radius: var(--card-radius); }
 .about-title{ color: var(--primary); font-weight: 800; }
 .about-text{ color: var(--grey); }
@@ -180,6 +196,7 @@ body{ padding-bottom: 38px; }
 .about-list li i{ color: var(--primary); margin-right: 8px; }
 .about-btn{ border-radius: 30px !important; padding: 10px 25px !important; font-weight: 600; margin-right: 8px; margin-top: 10px; }
 
+/* ----- Why Choose Us ----- */
 .about-why-section{ background: var(--light-bg); }
 .about-why-title{ color: var(--primary); font-weight: 800; }
 .about-why-subtitle{ color: var(--grey); }
@@ -189,8 +206,10 @@ body{ padding-bottom: 38px; }
 .about-why-card-title{ color: var(--primary); font-weight: 800; }
 .about-why-card-text{ color: var(--grey); font-size: 15px; }
 
-/* Doctors Section*/
-.doctors-section{ background: var(--white); }
+/* ----- Doctors - Carousel - Body Ke Sath Laga Hua ----- */
+.doctors-section{ background: var(--white); padding-left: 0 !important; padding-right: 0 !important; overflow: hidden; }
+.doctors-section .container{ max-width: 100% !important; padding-left: 15px !important; padding-right: 15px !important; margin: 0 !important; overflow: hidden; }
+.doctors-section .text-center{ padding-left: 15px; padding-right: 15px; }
 .doctors-heading{ color: var(--primary); font-weight: 800; }
 .doctors-subtitle{ color: var(--grey); }
 .doctors-card{ border: none !important; border-radius: var(--card-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
@@ -201,8 +220,13 @@ body{ padding-bottom: 38px; }
 .doctors-exp{ color: var(--grey); font-size: 14px; }
 .doctors-tags span{ background: var(--light-bg); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 30px; display: inline-block; margin: 2px; }
 .doctors-btn{ border-radius: 30px !important; padding: 9px 18px !important; font-weight: 600; font-size: 14px; }
+.doctors-track{ display: flex !important; gap: 12px; overflow-x: auto; padding: 10px 4px 18px; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; }
+.doctors-track::-webkit-scrollbar{ display: none; }
+.doctors-track:active{ cursor: grabbing; }
+.doctors-slide{ flex: 0 0 calc(33.333% - 8px); min-width: 0; }
+.doctors-slide .doctors-card{ height: 100%; }
 
-/* Smile Gallery*/
+/* ----- Gallery ----- */
 .gallery-section{ background: var(--light-bg); }
 .gallery-heading{ color: var(--primary); font-weight: 800; }
 .gallery-subtitle{ color: var(--grey); }
@@ -215,6 +239,7 @@ body{ padding-bottom: 38px; }
 .gallery-text h5{ font-weight: 800; margin: 0; }
 .gallery-text p{ margin: 0; font-size: 14px; opacity: 0.9; }
 
+/* ----- Mission + CTA ----- */
 .about-mission-section{ background: var(--white); }
 .about-mission-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid var(--primary) !important; }
 .about-mission-title{ color: var(--primary); font-weight: 800; }
@@ -224,18 +249,17 @@ body{ padding-bottom: 38px; }
 .about-cta-title{ font-weight: 800; }
 .about-cta-btn{ border-radius: 30px !important; padding: 10px 25px !important; font-weight: 700; margin: 5px; }
 
-/* ----- ABOUT - Mobile ----- */
-@media (max-width: 768px){ .page-hero-title{ font-size: 34px; } .about-btn{ width: 100%; margin-right: 0; } }
+/* ----- About - Mobile - CONDITION - Doctors 3 > 2 > 1 ----- */
+@media (max-width: 991px){ .doctors-slide{ flex: 0 0 calc(50% - 6px); } }
+@media (max-width: 768px){ .about-btn{ width: 100%; margin-right: 0; } }
+@media (max-width: 576px){ .doctors-slide{ flex: 0 0 85%; } }
 
-/* ================================================================== */
-/*  04 - PROFESSIONAL.HTML - TOP SE BOTTOM TAK                       */
-/*  Tabs > Courses Cards > Help Documents > Faculty > Student          */
-/* ================================================================== */
+/* ================================================================
+   04 - PROFESSIONAL - Tabs > Courses > Help > Faculty > Student
+   ================================================================ */
 .professional-hero{ background-image: url(../images/professional-hero.jpeg); }
-
-/* Tabs - Professional */
 .prof-tabs-section{ background: var(--white); }
-.prof-tabs{ border-bottom: none !important; gap: 8px; }
+.prof-tabs{ border-bottom: none !important; gap: 8px; flex-wrap: wrap; }
 .prof-tab-btn{ background: var(--light-bg) !important; color: var(--primary) !important; border-radius: 30px !important; border: 1px solid var(--primary) !important; font-weight: 700; padding: 10px 22px !important; }
 .prof-tab-btn.active{ background: var(--primary) !important; color: var(--white) !important; }
 .help-section{ background: var(--light-bg); }
@@ -243,20 +267,19 @@ body{ padding-bottom: 38px; }
 .help-card:hover{ transform: translateY(-5px); }
 .help-icon{ font-size: 40px; color: var(--primary); margin-bottom: 12px; }
 
-/* ================================================================== */
-/*  05 - PATIENT.HTML - TOP SE BOTTOM TAK                            */
-/*  Filter > Disease Cards > Daily Care > FAQ                         */
-/* ================================================================== */
+/* ================================================================
+   05 - PATIENT - Filter > Disease Cards > Daily Care > FAQ
+   ================================================================ */
 .patient-hero{ background-image: url(../images/patient-education-hero.jpeg); }
 .patient-filter-section{ background: var(--white); }
+.patient-filter-section .container{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .faq-section{ background: var(--white); }
 .faq-section .accordion-button{ font-weight: 700; color: var(--primary); }
 .faq-section .accordion-button:not(.collapsed){ background: var(--light-bg); color: var(--primary); }
 
-/* ================================================================== */
-/*  06 - RESEARCH.HTML - TOP SE BOTTOM TAK                           */
-/*  Featured > Filter > Cards > Join Research                         */
-/* ================================================================== */
+/* ================================================================
+   06 - RESEARCH - Featured > Filter > Cards > Join Research
+   ================================================================ */
 .research-hero{ background-image: url(../images/research-hero.jpeg); }
 .research-featured-img{ border-radius: var(--card-radius); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
 .research-badge{ font-size: 12px; padding: 8px 12px; border-radius: 20px; }
@@ -266,13 +289,14 @@ body{ padding-bottom: 38px; }
 .research-featured-list li{ margin-bottom: 8px; font-weight: 600; }
 .research-btn{ border-radius: 30px !important; padding: 10px 20px !important; font-weight: 700; margin-right: 10px; }
 .research-filter-section{ background: var(--light-bg); }
+.research-filter-section .container{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .research-filter-btn{ border-radius: 30px !important; padding: 8px 18px !important; margin: 5px; font-weight: 600; }
 .research-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; overflow: hidden; }
 .research-card:hover{ transform: translateY(-5px); }
 .research-card-img{ height: 200px; object-fit: cover; }
 .research-card-title{ color: var(--primary); font-weight: 800; margin: 12px 0 8px; font-size: 18px; }
 .research-card-text{ color: var(--grey); font-size: 14px; }
-.research-date{ float: right; font-size: 13px; color: var(--grey); }
+.research-date{ display: block; margin-top: 4px; font-size: 13px; color: var(--grey); }
 .research-read-btn{ border-radius: 20px !important; font-weight: 600; }
 .join-research-section{ background: var(--primary); color: var(--white); }
 .join-title{ font-weight: 800; }
@@ -283,13 +307,14 @@ body{ padding-bottom: 38px; }
 .research-input{ border-radius: 10px !important; padding: 10px 14px !important; }
 .join-btn{ border-radius: 30px !important; padding: 11px !important; font-weight: 700; }
 
-/* ================================================================== */
-/*  07 - PRODUCTS.HTML - TOP SE BOTTOM TAK                           */
-/*  Offer Bar > Filter > Product Cards > Why Products > Cart Drawer   */
-/* ================================================================== */
+/* ================================================================
+   07 - PRODUCTS - Offer Bar > Filter > Cards > Why Products > Cart
+   ================================================================ */
 .products-hero{ background-image: url(../images/product-hero.jpeg); }
 .products-offer-bar{ background: var(--primary); color: var(--white); font-weight: 600; }
+.products-offer-bar .container{ white-space: normal; }
 .products-filter-section{ background: var(--light-bg); }
+.products-filter-section .container{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .product-filter-btn{ border-radius: 30px !important; padding: 8px 18px !important; margin: 5px; font-weight: 600; }
 .product-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; overflow: hidden; position: relative; }
 .product-card:hover{ transform: translateY(-5px); }
@@ -307,13 +332,10 @@ body{ padding-bottom: 38px; }
 .why-product-box{ background: var(--white); border-radius: var(--card-radius); padding: 25px 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); height: 100%; }
 .why-product-box i{ font-size: 30px; color: var(--primary); margin-bottom: 10px; }
 .why-product-box h5{ font-weight: 800; color: var(--primary); }
-.cart-btn{ border-radius: 30px !important; font-weight: 700; width: 120px;}
+.cart-btn{ border-radius: 30px !important; font-weight: 700; width: auto; padding: 8px 14px !important; white-space: nowrap; }
 
-/* ============================================================ */
-/* ============ NEW MODERN CART DRAWER - START ============ */
-/* NOTE: Same website theme - Primary Blue + White. Only for cart drawer. */
-/* ============================================================ */
-.cart-drawer{ width: 420px !important; border: none !important; box-shadow: -10px 0 40px rgba(0,0,0,0.15); }
+/* ----- Cart Drawer ----- */
+.cart-drawer{ width: 420px !important; max-width: 100vw !important; border: none !important; box-shadow: -10px 0 40px rgba(0,0,0,0.15); }
 .cart-drawer-header{ background: var(--primary); color: var(--white); padding: 18px 20px; }
 .cart-drawer-title{ font-weight: 800; font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; }
 .cart-drawer-title i{ color: var(--secondary); }
@@ -329,14 +351,12 @@ body{ padding-bottom: 38px; }
 .cart-empty-icon{ font-size: 40px; color: #b9cdf0; margin-bottom: 12px; }
 .cart-empty-box h6{ font-weight: 800; color: var(--primary); }
 .cart-empty-box p{ color: var(--grey); font-size: 14px; margin: 0; }
-/* One cart item row */
 .cart-item-box{ display: flex; gap: 12px; background: var(--white); border: 1px solid #e2ebfb; border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(11,61,145,0.06); align-items: flex-start; }
 .cart-item-img{ width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
 .cart-item-info{ flex: 1; min-width: 0; }
 .cart-item-info h6{ font-size: 14px; font-weight: 800; color: var(--primary); margin: 0 0 2px; line-height: 1.3; }
 .cart-item-unit{ font-size: 12px; color: var(--grey); margin: 0 0 8px; }
-/* Quantity - / + buttons */
-.cart-qty-box{ display: inline-flex; align-items: center; gap: 0; border: 1px solid #dbeafe; border-radius: 30px; overflow: hidden; background: var(--light-bg); }
+.cart-qty-box{ display: inline-flex; align-items: center; border: 1px solid #dbeafe; border-radius: 30px; overflow: hidden; background: var(--light-bg); }
 .cart-qty-btn{ width: 30px; height: 30px; border: none; background: var(--white); color: var(--primary); font-weight: 800; font-size: 16px; line-height: 1; }
 .cart-qty-btn:hover{ background: var(--primary); color: var(--white); }
 .cart-qty-num{ min-width: 32px; text-align: center; font-weight: 800; color: var(--primary); font-size: 14px; }
@@ -344,7 +364,6 @@ body{ padding-bottom: 38px; }
 .cart-item-right b{ display: block; color: var(--primary); font-size: 14px; margin-bottom: 8px; }
 .cart-item-remove{ border: none; background: none; color: #d32f2f; font-size: 12px; font-weight: 700; padding: 0; }
 .cart-item-remove:hover{ text-decoration: underline; }
-/* Cart footer */
 .cart-drawer-footer{ padding: 16px 20px 20px; border-top: 1px solid #e2ebfb; background: var(--white); }
 .cart-total-row{ display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin-bottom: 6px; }
 .cart-total-row b{ color: var(--primary); font-size: 20px; }
@@ -354,13 +373,12 @@ body{ padding-bottom: 38px; }
 .cart-add-more-btn{ border: 2px solid var(--primary) !important; color: var(--primary) !important; background: var(--white) !important; border-radius: 30px !important; padding: 10px !important; font-weight: 800 !important; margin-top: 10px !important; }
 .cart-add-more-btn:hover{ background: var(--primary) !important; color: var(--white) !important; }
 .cart-footer-note{ font-size: 12px; color: var(--grey); text-align: center; margin: 10px 0 0; }
+/* CONDITION - Cart Drawer Mobile */
 @media (max-width: 480px){ .cart-drawer{ width: 100% !important; } }
-/* ============ NEW MODERN CART DRAWER - END ============ */
 
-/* ================================================================== */
-/*  08 - CONTACT.HTML - TOP SE BOTTOM TAK                            */
-/*  Contact Info > Appointment Form > Contact Form > Booked Appointments */
-/* ================================================================== */
+/* ================================================================
+   08 - CONTACT - Info > Appointment > Form + Map > Booked
+   ================================================================ */
 .contact-hero{ background-image: url(../images/contact-hero.jpeg); }
 .contact-info-section{ background: var(--white); }
 .contact-info-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: 0.3s; }
@@ -368,7 +386,6 @@ body{ padding-bottom: 38px; }
 .contact-icon{ width: 60px; height: 60px; background: var(--light-bg); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
 .contact-info-title{ color: var(--primary); font-weight: 800; }
 .contact-info-text{ color: var(--grey); }
-
 .appointment-section{ background: var(--light-bg); }
 .appointment-card, .contact-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
 .appointment-title, .contact-title{ color: var(--primary); font-weight: 800; }
@@ -383,37 +400,35 @@ body{ padding-bottom: 38px; }
 .info-text{ margin-bottom: 8px; }
 .info-text a{ color: var(--white); text-decoration: none; }
 .whatsapp-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
-
 .contact-form-section{ background: var(--white); }
-.contact-map-box{ margin-bottom: 20px; }
+.contact-map-box{ margin-bottom: 20px; overflow: hidden; border-radius: 15px; }
+.contact-map-box iframe{ display: block; width: 100%; }
 .contact-side-box{ background: var(--light-bg); border-radius: var(--card-radius); padding: 25px; }
 .side-title{ color: var(--primary); font-weight: 800; }
 .side-text{ color: var(--grey); }
 .side-call-btn, .side-appoint-btn{ border-radius: 30px !important; padding: 10px !important; font-weight: 700; margin-top: 10px; }
 
-/* ===== My Booked Appointments ===== */
-.booked-section{ background:#f2f7ff; }
-.booked-heading{ font-weight:800; color:#0b3d91; font-size:28px; margin:0; }
-.booked-sub{ color:#5a6b84; margin:4px 0 0; }
-.booked-empty{ color:#5a6b84; background:#fff; padding:18px; border-radius:12px; border:1px dashed #b9cdf0; }
-.booked-card{ background:#fff; border-radius:16px; padding:20px; height:100%; box-shadow:0 8px 24px rgba(11,61,145,.08); border:1px solid #e2ebfb; position:relative; }
-.booked-card h4{ font-size:19px; font-weight:800; color:#0b3d91; margin:0 0 4px; }
-.booked-phone{ color:#5a6b84; font-size:14px; margin:0 0 12px; }
-.booked-row{ display:flex; gap:8px; font-size:14px; color:#24344d; margin-bottom:7px; }
-.booked-row i{ color:#0b74e8; width:18px; margin-top:3px; }
-.booked-row b{ min-width:62px; }
-.booked-badge{ display:inline-block; background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
-.booked-delete{ position:absolute; top:14px; right:14px; border:none; background:#ffebee; color:#d32f2f; width:34px; height:34px; border-radius:50%; }
-.booked-delete:hover{ background:#d32f2f; color:#fff; }
+/* ----- Booked Appointments ----- */
+.booked-section{ background: #f2f7ff; }
+.booked-heading{ font-weight: 800; color: #0b3d91; font-size: 28px; margin: 0; }
+.booked-sub{ color: #5a6b84; margin: 4px 0 0; }
+.booked-empty{ color: #5a6b84; background: #fff; padding: 18px; border-radius: 12px; border: 1px dashed #b9cdf0; }
+.booked-card{ background: #fff; border-radius: 16px; padding: 20px; height: 100%; box-shadow: 0 8px 24px rgba(11,61,145,.08); border: 1px solid #e2ebfb; position: relative; }
+.booked-card h4{ font-size: 19px; font-weight: 800; color: #0b3d91; margin: 0 0 4px; }
+.booked-phone{ color: #5a6b84; font-size: 14px; margin: 0 0 12px; }
+.booked-row{ display: flex; gap: 8px; font-size: 14px; color: #24344d; margin-bottom: 7px; }
+.booked-row i{ color: #0b74e8; width: 18px; margin-top: 3px; }
+.booked-row b{ min-width: 62px; }
+.booked-badge{ display: inline-block; background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+.booked-delete{ position: absolute; top: 14px; right: 14px; border: none; background: #ffebee; color: #d32f2f; width: 34px; height: 34px; border-radius: 50%; }
+.booked-delete:hover{ background: #d32f2f; color: #fff; }
+.clear-confirm-box{ background: #fff3cd; border: 1px solid #ffca2a; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.clear-confirm-box p{ margin: 0; font-weight: 600; color: #664d03; font-size: 15px; }
+.clear-confirm-box p i{ color: #d39e00; }
 
-/* ===== Clear All Confirm Box - Inline ===== */
-.clear-confirm-box{ background:#fff3cd; border:1px solid #ffca2a; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
-.clear-confirm-box p{ margin:0; font-weight:600; color:#664d03; font-size:15px; }
-.clear-confirm-box p i{ color:#d39e00; }
-
-/* ================================================================== */
-/*  09 - SITEMAP.HTML                                                 */
-/* ================================================================== */
+/* ================================================================
+   09 - SITEMAP
+   ================================================================ */
 .sitemap-hero{ background-image: url(../images/site-map-hero.jpeg); }
 .sitemap-card{ border: none !important; border-radius: var(--card-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
 .sitemap-card h4{ color: var(--primary); font-weight: 800; margin-bottom: 15px; }
@@ -424,84 +439,3 @@ body{ padding-bottom: 38px; }
 .sitemap-list a:hover{ color: var(--primary); }
 .sitemap-help-card{ background: var(--light-bg); }
 .sitemap-btn{ border-radius: 30px !important; font-weight: 700; margin: 5px 5px 5px 0; }
-
-/* ================================================================== */
-/*  10 - FINAL MOBILE FIX - ALL PAGES - SAB SE LAST ME RAKHNA        */
-/* ================================================================== */
-/* ===== MOBILE - FINAL FIX - All Pages ===== */
-@media (max-width: 768px){
-  /* Home Page - Video Hero */
-  .hero-section{ height: auto !important; min-height: 580px !important; max-height: none !important; padding: 110px 0 70px !important; }
-  .hero-video{ object-fit: cover !important; object-position: 50% 50% !important; }
-  .hero-title{ font-size: 34px !important; line-height: 1.25 !important; }
-  .hero-info{ font-size: 15px !important; line-height: 1.6 !important; }
-
-  /* Baaki Pages - Page Hero */
-  .page-hero{ height: auto !important; min-height: 300px !important; padding: 80px 0 50px !important; background-size: cover !important; background-position: center center !important; }
-  .page-hero-title{ font-size: 30px !important; line-height: 1.3 !important; }
-}
-
-/* ===== MOBILE NAVBAR BUTTONS GAP FIX ===== */
-@media (max-width: 991px) {
-  .nav-list {
-    gap: 0 !important;
-  }
-  .nav-list .nav-item {
-    margin-bottom: 8px !important;
-    width: 100%;
-  }
-  .nav-list .nav-item .book-btn {
-    display: block !important;
-    width: 100% !important;
-    text-align: center;
-    margin: 0 !important;
-    margin-bottom: 8px !important;
-    padding: 10px 15px !important;
-  }
-  .nav-list .nav-item:last-child .book-btn {
-    margin-bottom: 0 !important;
-  }
-}
-
-/* Hero Buttons - Mobile Fix */
-@media (max-width: 576px){
-  .hero-buttons{
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    align-items: center !important;
-  }
-  .hero-buttons .btn{
-    margin: 0 !important;
-    width: 100% !important;
-    max-width: 280px !important;
-  }
-  .hero-buttons .hero-btn{
-    margin-bottom: 14px !important;
-  }
-}
-
-/* FLOATING TEETH */
-.hero-content{max-width:1000px !important;display:flex !important;align-items:center !important;gap:30px !important;text-align:left !important}
-.hero-text-side{flex:1}
-.hero-text-side .hero-info{margin-left:0 !important;margin-right:0 !important}
-.float-tooth{font-size:170px !important;line-height:1;flex-shrink:0;will-change:transform;transition:transform .1s;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
-@keyframes toothFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
-@media(max-width:768px){
-.hero-content{flex-direction:column !important;text-align:center !important}
-.hero-text-side .hero-info{margin-left:auto !important;margin-right:auto !important}
-.float-tooth{font-size:90px !important;order:-1}
-}
-
-/* ===== DOCTORS CAROUSEL ===== */
-.doctors-section{padding-left:0 !important;padding-right:0 !important;overflow:hidden}
-.doctors-section .container{max-width:100% !important;padding-left:8px !important;padding-right:8px !important;margin:0 !important}
-.doctors-section .text-center{padding-left:15px;padding-right:15px}
-.doctors-track{display:flex !important;gap:12px;overflow-x:auto;scroll-behavior:auto;padding:10px 4px 18px;scrollbar-width:none;-ms-overflow-style:none}
-.doctors-track::-webkit-scrollbar{display:none}
-.doctors-track{cursor:grab}
-.doctors-track:active{cursor:grabbing}
-.doctors-slide{flex:0 0 calc(33.333% - 8px);min-width:0}
-.doctors-slide .doctors-card{height:100%}
-@media(max-width:991px){.doctors-slide{flex:0 0 calc(50% - 6px)}}
-@media(max-width:576px){.doctors-slide{flex:0 0 85%}}
