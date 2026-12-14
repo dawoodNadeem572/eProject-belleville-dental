@@ -6,18 +6,18 @@
 // ==================================================================
 
 /* ================================================================== */
-/*  00 - GLOBAL - SAB PAGES PE CHALTA HAI                             */
+/*  00 - GLOBAL                              */
 /* ================================================================== */
 
 // AOS START
 AOS.init({ duration: 800, once: true, offset: 80 });
 
 /* ================================================================== */
-/*  01 - COMMON - TOP BAR + COUNTER - SAB PAGES ME HAI                */
+/*  01 - COMMON - TOP BAR + COUNTER              */
 /*  Counter + Visitor Count + Date/Time/Ticker + Geolocation           */
 /* ================================================================== */
 
-// COUNTER 0 SE SHURU
+// COUNTER 0 
 const counters = document.querySelectorAll('.counter');
 const counterObs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -34,7 +34,7 @@ const counterObs = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 counters.forEach(c => counterObs.observe(c));
 
-// VISITOR COUNT - LocalStorage se
+// VISITOR COUNT - LocalStorage 
 let visits = localStorage.getItem('belleville_visits');
 visits = visits ? parseInt(visits) + 1 : 12540;
 localStorage.setItem('belleville_visits', visits);
@@ -333,7 +333,7 @@ if(apptForm){
        // Save in Local Storage + Duplicate Check
     let oldData = JSON.parse(localStorage.getItem('appointments') || '[]');
 
-    // Check: Kya is bande ne isi date + time pe pehle se appointment li hui hai?
+    // Check: appointment
     let alreadyBooked = oldData.find(function(a){
       return a.phone === inputs[1].value && a.date === inputs[4].value && a.time === inputs[5].value;
     });
@@ -439,17 +439,22 @@ document.addEventListener('DOMContentLoaded', function(){
 
 /* ================================================================== */
 /*  09 - SITEMAP.HTML                                                 */
-/*  Is page ka alag JS nahi hai.                                      */
-/*  Sirf Common wala chalta hai - Top Bar + Ticker + Counter          */
 /* ================================================================== */
 
-/* ===== DOCTORS CAROUSEL  - Mobile Auto  ===== */
+/* ===== DOCTORS CAROUSEL ===== */
 document.addEventListener('DOMContentLoaded', function(){
   const section = document.getElementById('team');
   const track = document.getElementById('doctorsTrack');
   if(!section || !track) return;
 
-  let dir = 0, speed = 7;
+  //  15 + 15 
+  if(!track.dataset.cloned){
+    track.innerHTML += track.innerHTML;
+    track.dataset.cloned = 'yes';
+  }
+  const getSetWidth = () => track.scrollWidth / 2;
+
+  let dir = 0, speed = 2.5;
   let isDown = false, startX = 0, startScroll = 0, moved = false;
   let lastTouch = 0;
 
@@ -464,28 +469,30 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   section.addEventListener('mouseleave', function(){ dir = 0; });
 
-  // --- MAIN LOOP - Ek hi loop sab chalata hai ---
+  // --- MAIN LOOP ---
   function loop(){
     const isMobile = window.innerWidth <= 768;
     const now = Date.now();
-    const touching = isDown || (now - lastTouch < 2500); // haath lagane ke 2.5 sec tak auto band
+    const touching = isDown || (now - lastTouch < 2500);
 
     if(isMobile){
-      // MOBILE: Haath nahi lagaya to khud dheere dheere aage
       if(!touching){
-        track.scrollLeft += 0.6; // dheere - isko 1.2 karo ge to tez hoga
-        if(track.scrollLeft + track.clientWidth >= track.scrollWidth - 2){
-          track.scrollLeft = 0; // aakhir pe wapas shuru
-        }
+        track.scrollLeft += 0.6;
       }
     } else {
-      // DESKTOP: Mouse edge wala
       if(dir !== 0 && !isDown){
         track.scrollLeft += dir * speed;
-        if(dir === 1 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) track.scrollLeft = 0;
-        if(dir === -1 && track.scrollLeft <= 0) track.scrollLeft = track.scrollWidth;
       }
     }
+
+    // SEAMLESS WRAP
+    const setWidth = getSetWidth();
+    if(track.scrollLeft >= setWidth){
+      track.scrollLeft -= setWidth;
+    } else if(track.scrollLeft < 0){
+      track.scrollLeft += setWidth;
+    }
+
     requestAnimationFrame(loop);
   }
   loop();
@@ -503,7 +510,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   function endDrag(){
     isDown = false;
-    lastTouch = Date.now(); // is se auto 2.5 sec rukega, phir khud chalega
+    lastTouch = Date.now();
     if(moved) setTimeout(()=> moved = false, 100);
   }
   track.addEventListener('pointerup', endDrag);
@@ -515,3 +522,33 @@ document.addEventListener('DOMContentLoaded', function(){
     if(moved) e.preventDefault();
   }, true);
 });
+
+/*=========== PRODUCT RATING ============*/
+(() => {
+  const formBox = document.getElementById('rateFormBox');
+  const thanksBox = document.getElementById('rateThanksBox');
+  const stars = document.querySelectorAll('.product-star-btn');
+  const hint = document.getElementById('rateHint');
+  const givenStars = document.getElementById('rateGivenStars');
+  if (!formBox || !thanksBox || !stars.length) return;
+
+  const labels = ['', 'Poor - 1 Star', 'Fair - 2 Stars', 'Good - 3 Stars', 'Very Good - 4 Stars', 'Excellent - 5 Stars'];
+  const paint = (n) => stars.forEach(s => s.classList.toggle('lit', +s.dataset.star <= n));
+  const showThanks = (n) => { formBox.style.display = 'none'; if (givenStars) givenStars.textContent = '★'.repeat(n); thanksBox.style.display = 'block'; };
+
+  //==== LOCALSTORAGE IS COMMENT FOR DEVELOPMENT TEST ====//
+
+  // const saved = +localStorage.getItem('belleville_product_rating') || 0;
+  // if (saved >= 1 && saved <= 5) { paint(saved); showThanks(saved); return; }
+
+  stars.forEach((star) => {
+    const n = +star.dataset.star;
+    star.addEventListener('mouseenter', () => { paint(n); if (hint) hint.textContent = labels[n]; });
+    star.addEventListener('mouseleave', () => { paint(0); if (hint) hint.textContent = 'Tap a star to rate'; });
+    star.addEventListener('click', () => {
+      paint(n);
+      // localStorage.setItem('belleville_product_rating', n); // <-- Local Storage after testing uncomment
+      showThanks(n);
+    });
+  });
+})();
