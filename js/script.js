@@ -10,7 +10,9 @@
 /* ================================================================== */
 
 // AOS START
-AOS.init({ duration: 800, once: true, offset: 80 });
+if(typeof AOS !== 'undefined'){
+  AOS.init({ duration: 800, once: true, offset: 80 });
+}
 
 /* ================================================================== */
 /*  01 - COMMON - TOP BAR + COUNTER              */
@@ -455,7 +457,7 @@ document.addEventListener('DOMContentLoaded', function(){
   const getSetWidth = () => track.scrollWidth / 2;
 
   let dir = 0, speed = 2.5;
-  let isDown = false, startX = 0, startScroll = 0, moved = false;
+  let isDown = false, startX = 0, startScroll = 0;
   let lastTouch = 0;
 
   // --- DESKTOP: Mouse left / right ---
@@ -499,28 +501,21 @@ document.addEventListener('DOMContentLoaded', function(){
 
   // --- SWIPE / DRAG ---
   track.addEventListener('pointerdown', function(e){
-    isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+    isDown = true; startX = e.clientX; startScroll = track.scrollLeft;
   });
   track.addEventListener('pointermove', function(e){
     if(!isDown) return;
     const dx = e.clientX - startX;
-    if(Math.abs(dx) > 5) moved = true;
     track.scrollLeft = startScroll - dx;
   });
   function endDrag(){
     isDown = false;
     lastTouch = Date.now();
-    if(moved) setTimeout(()=> moved = false, 100);
   }
   track.addEventListener('pointerup', endDrag);
   track.addEventListener('pointercancel', endDrag);
   track.addEventListener('touchstart', function(){ lastTouch = Date.now(); }, {passive:true});
   track.addEventListener('touchend', function(){ lastTouch = Date.now(); }, {passive:true});
-
-  track.addEventListener('click', function(e){
-    if(moved) e.preventDefault();
-  }, true);
 });
 
 /*=========== PRODUCT RATING ============*/
